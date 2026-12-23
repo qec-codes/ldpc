@@ -4,7 +4,7 @@ from libc.stdlib cimport malloc, calloc, free
 from libcpp cimport bool
 from libcpp.vector cimport vector
 cimport numpy as np
-from ldpc.bp_decoder cimport BpSparse, BpDecoderBase
+from ldpc.bp_decoder cimport BpSparse, BpDecoderBase, copy_binary_vector, uint8_vector_to_numpy
 ctypedef np.uint8_t uint8_t
 
 cdef extern from "osd.hpp" namespace "ldpc::osd" nogil:
@@ -22,6 +22,7 @@ cdef extern from "osd.hpp" namespace "ldpc::osd" nogil:
         vector[uint8_t] osdw_decoding
         OsdMethod osd_method
         int osd_setup()
+        bool defer_candidate_strings
         int osd_method
         int osd_order
 

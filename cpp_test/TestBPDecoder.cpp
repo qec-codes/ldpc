@@ -585,6 +585,35 @@ TEST(BpDecoder, ScheduleRemainsSameWithManualOrder) {
     ASSERT_EQ(first_schedule, manual_schedule_order) << "Schedule does not match the manually specified order.";
 }
 
+TEST(BpDecoder, MinSum_FollowsPcmStructureChanges) {
+    // the minimum-sum kernels work on a flat copy of the matrix structure; it must follow edits of the
+    // matrix, including ones that keep the number of entries, for both schedules
+    for (auto schedule: {ldpc::bp::PARALLEL, ldpc::bp::SERIAL}) {
+        auto pcm = ldpc::bp::BpSparse(2, 2);
+        pcm.insert_entry(0, 0);
+        pcm.insert_entry(1, 1);
+        auto channel_probabilities = vector<double>(2, 0.1);
+        auto decoder = ldpc::bp::BpDecoder(pcm, channel_probabilities, 5, ldpc::bp::MINIMUM_SUM, schedule, 0.625,
+                                           1, ldpc::bp::NULL_INT_VECTOR, 0, false, ldpc::bp::SYNDROME);
+        auto syndrome = vector<uint8_t>{1, 0};
+
+        EXPECT_EQ(decoder.decode(syndrome), (vector<uint8_t>{1, 0}));
+        EXPECT_TRUE(decoder.converge);
+
+        pcm.swap_rows(0, 1);  // H = [[0, 1], [1, 0]]: same number of entries
+        EXPECT_EQ(decoder.decode(syndrome), (vector<uint8_t>{0, 1}));
+        EXPECT_TRUE(decoder.converge);
+
+        pcm.insert_entry(0, 0);  // H = [[1, 1], [1, 0]]: syndrome (1, 0) needs x = (0, 1)
+        EXPECT_EQ(decoder.decode(syndrome), (vector<uint8_t>{0, 1}));
+        EXPECT_TRUE(decoder.converge);
+
+        pcm.remove_entry(0, 1);  // H = [[1, 0], [1, 0]]: syndrome (1, 0) has no solution
+        decoder.decode(syndrome);
+        EXPECT_FALSE(decoder.converge);
+    }
+}
+
 TEST(BpDecoder, ErrorOnManualScheduleWithRandomSerialSchedule) {
     int n = 5;
     auto pcm = ldpc::gf2codes::rep_code<ldpc::bp::BpEntry>(n);

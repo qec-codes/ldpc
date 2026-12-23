@@ -67,6 +67,8 @@ cdef class BpOsdDecoder(BpDecoderBase):
 
         self.input_vector_type = "syndrome"
 
+        # the candidate strings of the sparse LU path are only built if that path is taken
+        self.osdD.defer_candidate_strings = True
         self.osdD.osd_setup()
 
         self.MEMORY_ALLOCATED=True
@@ -112,28 +114,18 @@ cdef class BpOsdDecoder(BpDecoderBase):
         if not len(syndrome) == self.m:
             raise ValueError(f"The syndrome must have length {self.m}. Not {len(syndrome)}.")
         
-        zero_syndrome = True
-        
-        for i in range(self.m):
-            self._syndrome[i] = syndrome[i]
-            if self._syndrome[i]:
-                zero_syndrome = False
+        zero_syndrome = not copy_binary_vector(syndrome, self._syndrome, self.m)
         if zero_syndrome:
             self.bpd.converge = True
             return np.zeros(self.n, dtype=syndrome.dtype)
         
         self.bpd.decode(self._syndrome)
-        out = np.zeros(self.n, dtype=syndrome.dtype)
 
         if self.bpd.converge:
-            for i in range(self.n):
-                out[i] = self.bpd.decoding[i]
+            return uint8_vector_to_numpy(self.bpd.decoding, self.n, syndrome.dtype)
         else:
             self.osdD.decode(self._syndrome, self.bpd.log_prob_ratios)
-            for i in range(self.n):
-                out[i] = self.osdD.osdw_decoding[i]
-
-        return out
+            return uint8_vector_to_numpy(self.osdD.osdw_decoding, self.n, syndrome.dtype)
 
 
 
@@ -253,10 +245,7 @@ cdef class BpOsdDecoder(BpDecoderBase):
         Returns:
             np.ndarray: A numpy array containing the BP decoding output.
         """
-        out = np.zeros(self.n).astype(int)
-        for i in range(self.n):
-            out[i] = self.bpd.decoding[i]
-        return out
+        return uint8_vector_to_numpy(self.bpd.decoding, self.n, int)
 
     
 
@@ -268,16 +257,10 @@ cdef class BpOsdDecoder(BpDecoderBase):
         Returns:
             np.ndarray: A numpy array containing the current decoded output.
         """
-        out = np.zeros(self.n).astype(int)
-
         if self.bpd.converge:
-            for i in range(self.n):
-                out[i] = self.bpd.decoding[i]
-            return out
+            return uint8_vector_to_numpy(self.bpd.decoding, self.n, int)
 
-        for i in range(self.n):
-            out[i] = self.osdD.osd0_decoding[i]
-        return out
+        return uint8_vector_to_numpy(self.osdD.osd0_decoding, self.n, int)
 
     @property
     def osdw_decoding(self) -> np.ndarray:
@@ -287,16 +270,10 @@ cdef class BpOsdDecoder(BpDecoderBase):
         Returns:
             np.ndarray: A numpy array containing the current decoded output.
         """
-        out = np.zeros(self.n).astype(int)
-
         if self.bpd.converge:
-            for i in range(self.n):
-                out[i] = self.bpd.decoding[i]
-            return out
+            return uint8_vector_to_numpy(self.bpd.decoding, self.n, int)
 
-        for i in range(self.n):
-            out[i] = self.osdD.osdw_decoding[i]
-        return out
+        return uint8_vector_to_numpy(self.osdD.osdw_decoding, self.n, int)
 
 
 # cdef class SoftInfoBpOsdDecoder(BpDecoderBase):

@@ -1,6 +1,7 @@
 #cython: language_level=3, boundscheck=False, wraparound=False, initializedcheck=False, cdivision=True, embedsignature=True
 # distutils: language = c++
 from libc.stdlib cimport malloc, calloc, free
+from libc.string cimport memcpy
 from libcpp cimport bool
 from libcpp.vector cimport vector
 cimport numpy as np
@@ -81,6 +82,11 @@ cdef extern from "bp.hpp" namespace "ldpc::bp":
             void set_omp_thread_count(int count)
             BpInputType bp_input_type
             void set_random_schedule_seed(int seed)
+
+# Conversions between numpy arrays and the decoders' vectors (see _bp_decoder.pyx).
+cdef int copy_binary_vector(object src, vector[uint8_t]& dst, Py_ssize_t length) except -1
+cdef object uint8_vector_to_numpy(vector[uint8_t]& src, Py_ssize_t length, object dtype)
+cdef object double_vector_to_numpy(vector[double]& src, Py_ssize_t length)
 
 cdef class BpDecoderBase:
     cdef BpSparse *pcm
