@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 810 456" width="810" height="456" role="img" aria-label="One iteration of three schedules on three faults and two checks. Flooding: every check sends to its faults, then every fault sends back. Horizontal: check 0 hears its faults and sends, then check 1. Vertical: fault 0 hears its check and sends, then faults 1 and 2.">
+<style>
+.page{fill:#ffffff}.ink{fill:#191919}.ink2{fill:#595959}.box{fill:#f4f4f1;stroke:#b5b4aa}.zero{fill:#e3eefc;stroke:#257de0}.one{fill:#f1f1ee;stroke:#767676}
+.link{stroke:#767676;fill:none}.head{fill:#767676}.ghost{fill:none;stroke:#d3d2ca}.edge{stroke:#d3d2ca;fill:none}.up{stroke:#257de0;fill:none}.upt{fill:#257de0}.down{stroke:#595959;fill:none;stroke-dasharray:6 3.5}.downt{fill:#595959}.old{fill:#ffffff;stroke:#8f8f8f}.new{fill:#257de0;stroke:#257de0}.done{fill:#bfd9f8;stroke:#257de0}.chk{fill:#f1f1ee;stroke:#8f8f8f}.act{fill:#ffffff;stroke:#257de0}.on{fill:#ffffff}.big{font-size:20px;font-weight:600}
+text{font-family:system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-size:16px}.strong{font-weight:600}
+@media (prefers-color-scheme: dark){.page{fill:#0d1117}.ink{fill:#efefef}.ink2{fill:#a8a8a8}.box{fill:#161b22;stroke:#52514e}.zero{fill:#11294a;stroke:#4c9df5}
+.one{fill:#1b1f24;stroke:#8f8f8f}.link{stroke:#8f8f8f}.head{fill:#8f8f8f}.ghost{stroke:#3a3f46}.edge{stroke:#3a3f46}.up{stroke:#4c9df5}.upt{fill:#4c9df5}.down{stroke:#a8a8a8}.downt{fill:#a8a8a8}.old{fill:#0d1117;stroke:#8f8f8f}.new{fill:#4c9df5;stroke:#4c9df5}.done{fill:#1d4676;stroke:#4c9df5}.chk{fill:#1b1f24;stroke:#8f8f8f}.act{fill:#0d1117;stroke:#4c9df5}.on{fill:#0d1117}}
+</style>
+<defs><marker id="u" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" class="upt"/></marker><marker id="d" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" class="downt"/></marker></defs>
+<rect width="810" height="456" class="page"/>
+<text x="10" y="26" class="ink big">Flooding</text>
+<text x="10" y="48" class="ink2">all checks, then all faults</text>
+<text x="276" y="26" class="ink big">Horizontal (default)</text>
+<text x="276" y="48" class="ink2">each check in turn, both ways</text>
+<text x="542" y="26" class="ink big">Vertical</text>
+<text x="542" y="48" class="ink2">each fault in turn, both ways</text>
+<text x="10" y="82" class="ink strong">1</text>
+<text x="28" y="82" class="ink2">Every check sends</text>
+<path d="M107.6 161.1L82.6 126.6" class="up" stroke-width="2.4" marker-end="url(#u)"/>
+<path d="M126.4 161.1L151.4 126.6" class="up" stroke-width="2.4" marker-end="url(#u)"/>
+<path d="M197.6 161.1L172.6 126.6" class="up" stroke-width="2.4" marker-end="url(#u)"/>
+<path d="M216.4 161.1L241.4 126.6" class="up" stroke-width="2.4" marker-end="url(#u)"/>
+<circle cx="72" cy="112" r="14" class="old" stroke-width="1.8"/>
+<text x="72" y="117" text-anchor="middle" class="ink strong">0</text>
+<circle cx="162" cy="112" r="14" class="old" stroke-width="1.8"/>
+<text x="162" y="117" text-anchor="middle" class="ink strong">1</text>
+<circle cx="252" cy="112" r="14" class="old" stroke-width="1.8"/>
+<text x="252" y="117" text-anchor="middle" class="ink strong">2</text>
+<rect x="104" y="161" width="26" height="26" rx="4" class="act" stroke-width="1.8"/>
+<text x="117" y="179" text-anchor="middle" class="ink strong">0</text>
+<rect x="194" y="161" width="26" height="26" rx="4" class="act" stroke-width="1.8"/>
+<text x="207" y="179" text-anchor="middle" class="ink strong">1</text>
+<text x="53" y="117" text-anchor="end" class="ink2">fault</text>
+<text x="98" y="179" text-anchor="end" class="ink2">check</text>
+<text x="10" y="210" class="ink strong">2</text>
+<text x="28" y="210" class="ink2">Every fault adds up and sends</text>
+<path d="M80.8 252.1L105.3 285.8" class="down" stroke-width="2.4" marker-end="url(#d)"/>
+<path d="M153.2 252.1L128.7 285.8" class="down" stroke-width="2.4" marker-end="url(#d)"/>
+<path d="M170.8 252.1L195.3 285.8" class="down" stroke-width="2.4" marker-end="url(#d)"/>
+<path d="M243.2 252.1L218.7 285.8" class="down" stroke-width="2.4" marker-end="url(#d)"/>
+<circle cx="72" cy="240" r="14" class="new" stroke-width="1.8"/>
+<text x="72" y="245" text-anchor="middle" class="on strong">0</text>
+<circle cx="162" cy="240" r="14" class="new" stroke-width="1.8"/>
+<text x="162" y="245" text-anchor="middle" class="on strong">1</text>
+<circle cx="252" cy="240" r="14" class="new" stroke-width="1.8"/>
+<text x="252" y="245" text-anchor="middle" class="on strong">2</text>
+<rect x="104" y="289" width="26" height="26" rx="4" class="chk" stroke-width="1.8"/>
+<text x="117" y="307" text-anchor="middle" class="ink strong">0</text>
+<rect x="194" y="289" width="26" height="26" rx="4" class="chk" stroke-width="1.8"/>
+<text x="207" y="307" text-anchor="middle" class="ink strong">1</text>
+<text x="276" y="82" class="ink strong">1</text>
+<text x="294" y="82" class="ink2">Check 0 hears its faults, sends</text>
+<path d="M377.2 158.4L352.2 123.9" class="up" stroke-width="2.4" marker-end="url(#u)"/>
+<path d="M343.2 126.8L367.6 160.5" class="down" stroke-width="2.4" marker-end="url(#d)"/>
+<path d="M396 163.7L421.1 129.2" class="up" stroke-width="2.4" marker-end="url(#u)"/>
+<path d="M415.5 121.5L391.1 155.2" class="down" stroke-width="2.4" marker-end="url(#d)"/>
+<path d="M473 174L428 112" class="edge" stroke-width="1.6"/>
+<path d="M473 174L518 112" class="edge" stroke-width="1.6"/>
+<circle cx="338" cy="112" r="14" class="new" stroke-width="1.8"/>
+<text x="338" y="117" text-anchor="middle" class="on strong">0</text>
+<circle cx="428" cy="112" r="14" class="new" stroke-width="1.8"/>
+<text x="428" y="117" text-anchor="middle" class="on strong">1</text>
+<circle cx="518" cy="112" r="14" class="old" stroke-width="1.8"/>
+<text x="518" y="117" text-anchor="middle" class="ink strong">2</text>
+<rect x="370" y="161" width="26" height="26" rx="4" class="act" stroke-width="1.8"/>
+<text x="383" y="179" text-anchor="middle" class="ink strong">0</text>
+<rect x="460" y="161" width="26" height="26" rx="4" class="chk" stroke-width="1.8"/>
+<text x="473" y="179" text-anchor="middle" class="ink strong">1</text>
+<text x="276" y="210" class="ink strong">2</text>
+<text x="294" y="210" class="ink2">Check 1 hears the new fault 1</text>
+<path d="M383 302L338 240" class="edge" stroke-width="1.6"/>
+<path d="M383 302L428 240" class="edge" stroke-width="1.6"/>
+<path d="M467.2 286.4L442.2 251.9" class="up" stroke-width="2.4" marker-end="url(#u)"/>
+<path d="M433.2 254.8L457.6 288.5" class="down" stroke-width="2.4" marker-end="url(#d)"/>
+<path d="M486 291.7L511.1 257.2" class="up" stroke-width="2.4" marker-end="url(#u)"/>
+<path d="M505.5 249.5L481.1 283.2" class="down" stroke-width="2.4" marker-end="url(#d)"/>
+<circle cx="338" cy="240" r="14" class="done" stroke-width="1.8"/>
+<text x="338" y="245" text-anchor="middle" class="ink strong">0</text>
+<circle cx="428" cy="240" r="14" class="new" stroke-width="1.8"/>
+<text x="428" y="245" text-anchor="middle" class="on strong">1</text>
+<circle cx="518" cy="240" r="14" class="new" stroke-width="1.8"/>
+<text x="518" y="245" text-anchor="middle" class="on strong">2</text>
+<rect x="370" y="289" width="26" height="26" rx="4" class="chk" stroke-width="1.8"/>
+<text x="383" y="307" text-anchor="middle" class="ink strong">0</text>
+<rect x="460" y="289" width="26" height="26" rx="4" class="act" stroke-width="1.8"/>
+<text x="473" y="307" text-anchor="middle" class="ink strong">1</text>
+<text x="542" y="82" class="ink strong">1</text>
+<text x="560" y="82" class="ink2">Fault 0 hears its check, sends</text>
+<path d="M643.2 158.4L618.2 123.9" class="up" stroke-width="2.4" marker-end="url(#u)"/>
+<path d="M609.2 126.8L633.6 160.5" class="down" stroke-width="2.4" marker-end="url(#d)"/>
+<path d="M649 174L694 112" class="edge" stroke-width="1.6"/>
+<path d="M739 174L694 112" class="edge" stroke-width="1.6"/>
+<path d="M739 174L784 112" class="edge" stroke-width="1.6"/>
+<circle cx="604" cy="112" r="14" class="new" stroke-width="1.8"/>
+<text x="604" y="117" text-anchor="middle" class="on strong">0</text>
+<circle cx="694" cy="112" r="14" class="old" stroke-width="1.8"/>
+<text x="694" y="117" text-anchor="middle" class="ink strong">1</text>
+<circle cx="784" cy="112" r="14" class="old" stroke-width="1.8"/>
+<text x="784" y="117" text-anchor="middle" class="ink strong">2</text>
+<rect x="636" y="161" width="26" height="26" rx="4" class="act" stroke-width="1.8"/>
+<text x="649" y="179" text-anchor="middle" class="ink strong">0</text>
+<rect x="726" y="161" width="26" height="26" rx="4" class="chk" stroke-width="1.8"/>
+<text x="739" y="179" text-anchor="middle" class="ink strong">1</text>
+<text x="542" y="210" class="ink strong">2</text>
+<text x="560" y="210" class="ink2">Fault 1 hears both, then sends</text>
+<path d="M649 302L604 240" class="edge" stroke-width="1.6"/>
+<path d="M662 291.7L687.1 257.2" class="up" stroke-width="2.4" marker-end="url(#u)"/>
+<path d="M681.5 249.5L657.1 283.2" class="down" stroke-width="2.4" marker-end="url(#d)"/>
+<path d="M733.2 286.4L708.2 251.9" class="up" stroke-width="2.4" marker-end="url(#u)"/>
+<path d="M699.2 254.8L723.6 288.5" class="down" stroke-width="2.4" marker-end="url(#d)"/>
+<path d="M739 302L784 240" class="edge" stroke-width="1.6"/>
+<circle cx="604" cy="240" r="14" class="done" stroke-width="1.8"/>
+<text x="604" y="245" text-anchor="middle" class="ink strong">0</text>
+<circle cx="694" cy="240" r="14" class="new" stroke-width="1.8"/>
+<text x="694" y="245" text-anchor="middle" class="on strong">1</text>
+<circle cx="784" cy="240" r="14" class="old" stroke-width="1.8"/>
+<text x="784" y="245" text-anchor="middle" class="ink strong">2</text>
+<rect x="636" y="289" width="26" height="26" rx="4" class="act" stroke-width="1.8"/>
+<text x="649" y="307" text-anchor="middle" class="ink strong">0</text>
+<rect x="726" y="289" width="26" height="26" rx="4" class="act" stroke-width="1.8"/>
+<text x="739" y="307" text-anchor="middle" class="ink strong">1</text>
+<text x="542" y="338" class="ink strong">3</text>
+<text x="560" y="338" class="ink2">Fault 2 hears check 1, sends</text>
+<path d="M649 430L604 368" class="edge" stroke-width="1.6"/>
+<path d="M649 430L694 368" class="edge" stroke-width="1.6"/>
+<path d="M739 430L694 368" class="edge" stroke-width="1.6"/>
+<path d="M752 419.7L777.1 385.2" class="up" stroke-width="2.4" marker-end="url(#u)"/>
+<path d="M771.5 377.5L747.1 411.2" class="down" stroke-width="2.4" marker-end="url(#d)"/>
+<circle cx="604" cy="368" r="14" class="done" stroke-width="1.8"/>
+<text x="604" y="373" text-anchor="middle" class="ink strong">0</text>
+<circle cx="694" cy="368" r="14" class="done" stroke-width="1.8"/>
+<text x="694" y="373" text-anchor="middle" class="ink strong">1</text>
+<circle cx="784" cy="368" r="14" class="new" stroke-width="1.8"/>
+<text x="784" y="373" text-anchor="middle" class="on strong">2</text>
+<rect x="636" y="417" width="26" height="26" rx="4" class="chk" stroke-width="1.8"/>
+<text x="649" y="435" text-anchor="middle" class="ink strong">0</text>
+<rect x="726" y="417" width="26" height="26" rx="4" class="act" stroke-width="1.8"/>
+<text x="739" y="435" text-anchor="middle" class="ink strong">1</text>
+<path d="M12 381L42 381" class="up" stroke-width="2.4" marker-end="url(#u)"/>
+<text x="52" y="386" class="ink2">check to fault</text>
+<path d="M12 407L42 407" class="down" stroke-width="2.4" marker-end="url(#d)"/>
+<text x="52" y="412" class="ink2">fault to check</text>
+<circle cx="286" cy="381" r="8" class="new" stroke-width="1.6"/>
+<text x="302" y="386" class="ink2">total updated in this step</text>
+<circle cx="286" cy="407" r="8" class="done" stroke-width="1.6"/>
+<text x="302" y="412" class="ink2">updated earlier in this iteration</text>
+<circle cx="286" cy="433" r="8" class="old" stroke-width="1.6"/>
+<text x="302" y="438" class="ink2">from the last iteration</text>
+</svg>

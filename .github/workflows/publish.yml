@@ -1,0 +1,150 @@
+name: Publish
+
+# Uploads the wheels of one finished wheels.yml run to PyPI, after a reviewer has approved it.
+#
+# Push a tag publish-RUN-PLATFORMS-CHECKSUM to start it, or use "Run workflow" on the default branch:
+# - RUN is the long number in the address of the wheels.yml run.
+# - PLATFORMS is linux-arm, linux-x86, macos or windows, or several of them joined by +.
+# - CHECKSUM is the SHA-256 of the file SHA256SUMS in the run's artifact `wheels`.
+#
+# Then approve the `pypi` deployment on the page of the new run.
+on:
+  push:
+    tags: ["publish-*"]
+  workflow_dispatch:
+    inputs:
+      run:
+        description: "Number of the build run, from its address"
+        required: true
+      platforms:
+        description: "linux-arm, linux-x86, macos, windows, or several joined by +"
+        required: true
+      checksum:
+        description: "sha256 of the run's SHA256SUMS"
+        required: true
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  select:
+    name: Check the files to upload
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      # Reads the build run, its artifact and the environment's rules.
+      actions: read
+      contents: read
+    outputs:
+      sums: ${{ steps.files.outputs.sums }}
+    steps:
+      - name: Read the request
+        id: request
+        env:
+          TAG: ${{ github.ref_name }}
+          GIVEN: ${{ inputs.run && format('publish-{0}-{1}-{2}', inputs.run, inputs.platforms, inputs.checksum) }}
+        run: |
+          request=${GIVEN:-$TAG}
+          if ! [[ $request =~ ^publish-([0-9]+)-([a-z0-9+-]+)-([0-9a-f]{64})$ ]]; then
+            echo "::error::'$request' is not publish-RUN-PLATFORMS-CHECKSUM"
+            exit 1
+          fi
+          printf '%s\n' "run=${BASH_REMATCH[1]}" "platforms=${BASH_REMATCH[2]}" "checksum=${BASH_REMATCH[3]}" >> "$GITHUB_OUTPUT"
+
+      - name: Ask GitHub about the environment and the build run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN: ${{ steps.request.outputs.run }}
+        run: |
+          reviewers=$(gh api "repos/$GITHUB_REPOSITORY/environments/pypi" \
+            --jq '[.protection_rules[] | select(.type == "required_reviewers") | .reviewers[]] | length')
+          if [ "$reviewers" = 0 ]; then
+            echo "::error::The environment pypi has no required reviewer"
+            exit 1
+          fi
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN" --jq '"\(.path) \(.event) \(.head_sha)"' > run.txt
+          read -r workflow event commit < run.txt
+          if [[ $workflow != .github/workflows/wheels.yml* ]]; then
+            echo "::error::Run $RUN is one of $workflow, not of wheels.yml"
+            exit 1
+          fi
+          # A pull request can bring a wheels.yml of its own.
+          if [[ $event != push && $event != workflow_dispatch ]]; then
+            echo "::error::Run $RUN was started by $event, not by a tag or by hand"
+            exit 1
+          fi
+          echo "Built by run $RUN from commit $commit." >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: wheels
+          path: wheels
+          run-id: ${{ steps.request.outputs.run }}
+          github-token: ${{ github.token }}
+
+      - name: Check and choose the files
+        id: files
+        env:
+          CHECKSUM: ${{ steps.request.outputs.checksum }}
+          PLATFORMS: ${{ steps.request.outputs.platforms }}
+        run: |
+          cd wheels
+          echo "$CHECKSUM  SHA256SUMS" | sha256sum --check --strict
+          sha256sum --check --strict SHA256SUMS
+          mkdir ../dist
+          for platform in ${PLATFORMS//+/ }; do
+            case $platform in
+              linux-arm) kind='manylinux.*_aarch64' count=6 ;;
+              linux-x86) kind='manylinux.*_x86_64' count=6 ;;
+              macos) kind='macosx_.*' count=12 ;;
+              windows) kind='win_amd64' count=6 ;;
+              *) echo "::error::'$platform' is not a platform"; exit 1 ;;
+            esac
+            grep -E -- "-$kind\.whl$" SHA256SUMS > chosen || true
+            if [ "$(wc -l < chosen)" != $count ]; then
+              echo "::error::$platform has $(wc -l < chosen) wheels of $count"
+              exit 1
+            fi
+            cat chosen >> ../dist/SHA256SUMS
+          done
+          while read -r _ name; do cp "$name" ../dist/; done < ../dist/SHA256SUMS
+          { echo 'sums<<END'; cat ../dist/SHA256SUMS; echo END; } >> "$GITHUB_OUTPUT"
+          { echo 'To upload to PyPI after approval:'; echo '```'; cat ../dist/SHA256SUMS; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: to-upload
+          path: dist/*.whl
+          if-no-files-found: error
+          overwrite: true
+
+  upload:
+    name: Upload to PyPI
+    needs: select
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    environment:
+      name: pypi
+      url: https://pypi.org/project/ldpc/
+    permissions:
+      # The identity that PyPI's trusted publishing asks for. No other job has it.
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: to-upload
+          path: dist
+
+      - name: Compare the files with the approved list
+        env:
+          SUMS: ${{ needs.select.outputs.sums }}
+        run: |
+          cd dist
+          echo "$SUMS" | sha256sum --check --strict
+          [ "$(ls | wc -l)" = "$(echo "$SUMS" | wc -l)" ]
+
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3

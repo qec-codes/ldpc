@@ -1,0 +1,48 @@
+name: Correctness
+
+# Runs the steps of tools/ci.sh, which holds every check, in four jobs side by side.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: tools/ci.sh ${{ matrix.steps }} (Linux x86-64)
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        # Together these lists name every step of tools/ci.sh. The first job runs the ordinary tests three times. Each
+        # of the others builds the C++ programs and runs the slow tests once.
+        steps:
+          - installed tests tests_scalar tests_one_thread pages objects objects_o3
+          - installed slow
+          - installed slow_scalar
+          - installed slow_one_thread
+    timeout-minutes: 240
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0  # the check of the pages looks commits up
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Install the package with the test and examples extras
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install ".[test,examples]"
+
+      - name: Run the checks
+        env:
+          PYTHON: python
+        run: tools/ci.sh ${{ matrix.steps }}

@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 810 640" width="810" height="640" role="img" aria-label="Time of one shot and speed of a batch of Vibe and BP+LSD against the code distance">
+<style>text{font-family:system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-size:15px}.page{fill:#fff}.ink{fill:#191919}
+.ink2{fill:#595959}.big{font-size:18px;font-weight:600}path{fill:none;stroke-width:2;stroke-linejoin:round}.dash{stroke-dasharray:6 4}
+circle{stroke:#fff;stroke-width:2}path.a{stroke:#257de0}circle.a{fill:#257de0}path.b{stroke:#f47230}circle.b{fill:#f47230}path.c{stroke:#00b894}
+circle.c{fill:#00b894}.grid{stroke:#e3e2dc;stroke-width:1!important}
+@media (prefers-color-scheme: dark){.page{fill:#0d1117}.ink{fill:#efefef}.ink2{fill:#a8a8a8}.grid{stroke:#2a2f36}circle{stroke:#0d1117}path.a{stroke:#338ced}
+circle.a{fill:#338ced}path.b{stroke:#e76624}circle.b{fill:#e76624}path.c{stroke:#00a888}circle.c{fill:#00a888}}</style><rect width="810" height="640" class="page"/>
+<text x="10" y="26" class="ink big" text-anchor="start">One shot, µs per round</text>
+<text x="800" y="26" class="ink2" text-anchor="end">lower is better</text>
+<text x="60" y="52" class="ink" text-anchor="start">Superdense colour code</text>
+<path d="M60 256.0h330" class="grid"/>
+<text x="52" y="261" class="ink2" text-anchor="end">0.1</text>
+<path d="M60 166.0h330" class="grid"/>
+<text x="52" y="171" class="ink2" text-anchor="end">1</text>
+<path d="M60 76.0h330" class="grid"/>
+<text x="52" y="81" class="ink2" text-anchor="end">10</text>
+<text x="80" y="276" class="ink2" text-anchor="middle">d = 5</text>
+<text x="177" y="276" class="ink2" text-anchor="middle">7</text>
+<text x="273" y="276" class="ink2" text-anchor="middle">9</text>
+<text x="370" y="276" class="ink2" text-anchor="middle">11</text>
+<path d="M80.0 173.9L176.7 137.4L273.3 109.9L370.0 83.3" class="a dash"/>
+<circle cx="80.0" cy="173.9" r="5" class="a"/>
+<circle cx="176.7" cy="137.4" r="5" class="a"/>
+<circle cx="273.3" cy="109.9" r="5" class="a"/>
+<circle cx="370.0" cy="83.3" r="5" class="a"/>
+<path d="M80.0 197.1L176.7 168.0L273.3 146.8L370.0 128.3" class="a"/>
+<circle cx="80.0" cy="197.1" r="5" class="a"/>
+<circle cx="176.7" cy="168.0" r="5" class="a"/>
+<circle cx="273.3" cy="146.8" r="5" class="a"/>
+<circle cx="370.0" cy="128.3" r="5" class="a"/>
+<path d="M80.0 214.2L176.7 176.3L273.3 152.1L370.0 132.3" class="b dash"/>
+<circle cx="80.0" cy="214.2" r="5" class="b"/>
+<circle cx="176.7" cy="176.3" r="5" class="b"/>
+<circle cx="273.3" cy="152.1" r="5" class="b"/>
+<circle cx="370.0" cy="132.3" r="5" class="b"/>
+<text x="470" y="52" class="ink" text-anchor="start">Surface code</text>
+<path d="M470 256.0h330" class="grid"/>
+<text x="462" y="261" class="ink2" text-anchor="end">0.1</text>
+<path d="M470 166.0h330" class="grid"/>
+<text x="462" y="171" class="ink2" text-anchor="end">1</text>
+<path d="M470 76.0h330" class="grid"/>
+<text x="462" y="81" class="ink2" text-anchor="end">10</text>
+<text x="490" y="276" class="ink2" text-anchor="middle">d = 5</text>
+<text x="587" y="276" class="ink2" text-anchor="middle">7</text>
+<text x="683" y="276" class="ink2" text-anchor="middle">9</text>
+<text x="780" y="276" class="ink2" text-anchor="middle">11</text>
+<path d="M490.0 224.3L586.7 190.2L683.3 166.7" class="a dash"/>
+<circle cx="490.0" cy="224.3" r="5" class="a"/>
+<circle cx="586.7" cy="190.2" r="5" class="a"/>
+<circle cx="683.3" cy="166.7" r="5" class="a"/>
+<path d="M490.0 226.7L586.7 203.6L683.3 188.1" class="a"/>
+<circle cx="490.0" cy="226.7" r="5" class="a"/>
+<circle cx="586.7" cy="203.6" r="5" class="a"/>
+<circle cx="683.3" cy="188.1" r="5" class="a"/>
+<path d="M490.0 242.8L586.7 214.6L683.3 192.2" class="b dash"/>
+<circle cx="490.0" cy="242.8" r="5" class="b"/>
+<circle cx="586.7" cy="214.6" r="5" class="b"/>
+<circle cx="683.3" cy="192.2" r="5" class="b"/>
+<path d="M60 301h40" class="a dash"/><circle cx="80" cy="301" r="5" class="a"/>
+<text x="108" y="306" class="ink" text-anchor="start">Vibe, 1 thread</text>
+<path d="M270 301h40" class="a"/><circle cx="290" cy="301" r="5" class="a"/>
+<text x="318" y="306" class="ink" text-anchor="start">Vibe, 8 threads</text>
+<path d="M480 301h40" class="b dash"/><circle cx="500" cy="301" r="5" class="b"/>
+<text x="528" y="306" class="ink" text-anchor="start">BP+LSD with sector passing, 1 thread</text>
+<text x="10" y="346" class="ink big" text-anchor="start">Batch, rounds per second</text>
+<text x="800" y="346" class="ink2" text-anchor="end">higher is better</text>
+<text x="60" y="372" class="ink" text-anchor="start">Superdense colour code</text>
+<path d="M60 576.0h330" class="grid"/>
+<text x="52" y="581" class="ink2" text-anchor="end">0.1M</text>
+<path d="M60 516.0h330" class="grid"/>
+<text x="52" y="521" class="ink2" text-anchor="end">1M</text>
+<path d="M60 456.0h330" class="grid"/>
+<text x="52" y="461" class="ink2" text-anchor="end">10M</text>
+<path d="M60 396.0h330" class="grid"/>
+<text x="52" y="401" class="ink2" text-anchor="end">100M</text>
+<text x="80" y="596" class="ink2" text-anchor="middle">d = 5</text>
+<text x="177" y="596" class="ink2" text-anchor="middle">7</text>
+<text x="273" y="596" class="ink2" text-anchor="middle">9</text>
+<text x="370" y="596" class="ink2" text-anchor="middle">11</text>
+<path d="M80.0 456.1L176.7 482.1L273.3 500.3L370.0 517.5" class="a"/>
+<circle cx="80.0" cy="456.1" r="5" class="a"/>
+<circle cx="176.7" cy="482.1" r="5" class="a"/>
+<circle cx="273.3" cy="500.3" r="5" class="a"/>
+<circle cx="370.0" cy="517.5" r="5" class="a"/>
+<path d="M80.0 433.5L176.7 458.4L273.3 485.4L370.0 510.9" class="c"/>
+<circle cx="80.0" cy="433.5" r="5" class="c"/>
+<circle cx="176.7" cy="458.4" r="5" class="c"/>
+<circle cx="273.3" cy="485.4" r="5" class="c"/>
+<circle cx="370.0" cy="510.9" r="5" class="c"/>
+<path d="M80.0 435.6L176.7 455.9L273.3 472.2L370.0 485.5" class="b"/>
+<circle cx="80.0" cy="435.6" r="5" class="b"/>
+<circle cx="176.7" cy="455.9" r="5" class="b"/>
+<circle cx="273.3" cy="472.2" r="5" class="b"/>
+<circle cx="370.0" cy="485.5" r="5" class="b"/>
+<text x="470" y="372" class="ink" text-anchor="start">Surface code</text>
+<path d="M470 576.0h330" class="grid"/>
+<text x="462" y="581" class="ink2" text-anchor="end">0.1M</text>
+<path d="M470 516.0h330" class="grid"/>
+<text x="462" y="521" class="ink2" text-anchor="end">1M</text>
+<path d="M470 456.0h330" class="grid"/>
+<text x="462" y="461" class="ink2" text-anchor="end">10M</text>
+<path d="M470 396.0h330" class="grid"/>
+<text x="462" y="401" class="ink2" text-anchor="end">100M</text>
+<text x="490" y="596" class="ink2" text-anchor="middle">d = 5</text>
+<text x="587" y="596" class="ink2" text-anchor="middle">7</text>
+<text x="683" y="596" class="ink2" text-anchor="middle">9</text>
+<text x="780" y="596" class="ink2" text-anchor="middle">11</text>
+<path d="M490.0 422.2L586.7 446.9L683.3 462.6" class="a"/>
+<circle cx="490.0" cy="422.2" r="5" class="a"/>
+<circle cx="586.7" cy="446.9" r="5" class="a"/>
+<circle cx="683.3" cy="462.6" r="5" class="a"/>
+<path d="M490.0 418.0L586.7 432.6L683.3 448.0" class="c"/>
+<circle cx="490.0" cy="418.0" r="5" class="c"/>
+<circle cx="586.7" cy="432.6" r="5" class="c"/>
+<circle cx="683.3" cy="448.0" r="5" class="c"/>
+<path d="M490.0 408.7L586.7 431.1L683.3 446.0" class="b"/>
+<circle cx="490.0" cy="408.7" r="5" class="b"/>
+<circle cx="586.7" cy="431.1" r="5" class="b"/>
+<circle cx="683.3" cy="446.0" r="5" class="b"/>
+<path d="M60 621h40" class="a"/><circle cx="80" cy="621" r="5" class="a"/>
+<text x="108" y="626" class="ink" text-anchor="start">Vibe, 8 cores</text>
+<path d="M270 621h40" class="c"/><circle cx="290" cy="621" r="5" class="c"/>
+<text x="318" y="626" class="ink" text-anchor="start">Vibe on the GPU</text>
+<path d="M480 621h40" class="b"/><circle cx="500" cy="621" r="5" class="b"/>
+<text x="528" y="626" class="ink" text-anchor="start">BP+LSD with sector passing, 8 cores</text>
+</svg>

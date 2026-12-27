@@ -1,0 +1,7 @@
+# Pin the packages used to build release wheels with `pip wheel --build-constraint`.
+# Changing the nanobind version changes the compiled extension modules.
+cmake==4.5.1
+hatch-fancy-pypi-readme==25.1.0
+nanobind==2.15.0
+ninja==1.13.2
+scikit-build-core==1.2.1

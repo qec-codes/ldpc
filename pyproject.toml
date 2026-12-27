@@ -1,35 +1,119 @@
 [build-system]
-requires = ["cython>=3.0.2","setuptools>=68.2.2","numpy>=1.24.0"]
-build-backend = "setuptools.build_meta"
+requires = [
+    # 0.11 added PEP 639 licence expressions and license-files. Version 1.x also supports the readme provider below.
+    "scikit-build-core>=0.11,<2",
+    # nanobind_add_stub, used by CMakeLists.txt, is available from 2.0, and
+    # nanobind_add_module's NB_SUPPRESS_WARNINGS from 2.5.
+    # The bindings are written for nanobind 2. Version 3 changes the API.
+    "nanobind>=2.5.0,<3",
+    "numpy",
+    # This plugin rewrites README links into full URLs for PyPI (see tool.hatch below).
+    "hatch-fancy-pypi-readme>=24.1",
+]
+build-backend = "scikit_build_core.build"
 
 [project]
 name = "ldpc"
-
-description = "LDPC: Python Tools for Low Density Parity Check Codes"
-readme = "README.md"
-authors = [
-    { name = "Joschka Roffe", email = "joschka@roffe.eu" }
-]
-license = { file = "LICENSE" }
-
+version = "3.0.0"
+description = "Decoders for quantum and classical error-correcting codes: belief propagation, OSD, LSD and ensembles, on CPUs and NVIDIA GPUs"
+dynamic = ["readme"]
+authors = [{ name = "Stergios Koutsioumpas" }, { name = "Holly Farler" }, { name = "Joschka Roffe" }]
+license = "MIT"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md", "licenses/*.txt"]
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.22"]
+keywords = ["LDPC", "quantum error correction", "decoder", "belief propagation", "BP+OSD", "stim"]
 classifiers = [
     "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Environment :: GPU :: NVIDIA CUDA",
+    "Operating System :: MacOS",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: C++",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+    "Programming Language :: Python :: Implementation :: CPython",
+    "Topic :: Scientific/Engineering :: Physics",
+    "Typing :: Typed",
 ]
-requires-python = ">=3.10"
-dependencies = [
-    "numpy>=1.24.0",
-    "scipy>=1.9.3",
-    "tqdm",
-    "pytest",
-    "stim",
-    "sinter>=1.12.0",
-    "pymatching"
-]
-version = "2.4.1"
 
 [project.urls]
-Documentation = "https://software.roffe.eu/ldpc"
+Documentation = "https://qec.codes/ldpc/"
+Repository = "https://github.com/qec-codes/ldpc"
+Issues = "https://github.com/qec-codes/ldpc/issues"
+"Migrating from version 2" = "https://qec.codes/ldpc/guides/from_v2.html"
 
-[tool.setuptools.packages.find]
-where = ["src_python"]  
-include = ["ldpc","ldpc.*"]
+[project.scripts]
+ldpc = "ldpc.__main__:main"
+
+[project.optional-dependencies]
+test = [
+    "pytest>=7.0",
+    "numpy>=1.22",
+    "scipy>=1.8",
+]
+# Install these for the examples, ldpc.sinter_decoder (Stim and Sinter),
+# ldpc.codes and sparse functions in ldpc.mod2 (SciPy). Sinter 1.16+ is required
+# because 1.12-1.14 cannot instantiate a sinter.Decoder subclass defining only
+# compile_decoder_for_dem, and sinter.collect fails in its sampler on 1.15.
+examples = [
+    "scipy>=1.8",
+    "sinter>=1.16",
+    "stim>=1.16",
+]
+
+[tool.pytest.ini_options]
+# Sanitiser and warning gates may copy the test tree beneath an out-of-source
+# build directory. Do not let a later full pytest run collect those copies.
+norecursedirs = ["build*"]
+# `pytest tests` runs the full suite. Pass `-m "not slow"` to skip slow tests.
+markers = [
+    "slow: builds with CMake, spawns processes, or collects real statistics",
+]
+
+# Run type checks on a built package so the generated _core.pyi is available.
+[tool.mypy]
+python_version = "3.10"
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+no_implicit_optional = true
+warn_return_any = true
+check_untyped_defs = true
+
+# nanobind generates untyped **kwargs signatures for the C++ keyword sinks.
+[[tool.mypy.overrides]]
+module = "ldpc._core"
+disable_error_code = ["no-untyped-def"]
+
+[[tool.mypy.overrides]]
+module = ["stim.*", "sinter.*", "scipy.*"]
+ignore_missing_imports = true
+
+[tool.pyright]
+pythonVersion = "3.10"
+
+# Rewrite relative repository links in the PyPI README to GitHub URLs at tag v<version>.
+[tool.hatch.metadata.hooks.fancy-pypi-readme]
+content-type = "text/markdown"
+fragments = [{ path = "README.md" }]
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
+pattern = '\]\((?!https?://|#)'
+replacement = "](https://github.com/qec-codes/ldpc/blob/v$HFPR_VERSION/"
+
+[tool.scikit-build]
+metadata.readme.provider = "scikit_build_core.metadata.fancy_pypi_readme"
+wheel.packages = ["python/ldpc"]
+# Include only the files needed to build and document the package in the source archive. Exclude tests, benchmarks,
+# circuits and repository tools.
+sdist.exclude = ["/benchmarks/", "/tests/", "/stim_circuits/", "/tools/", "/.github/", "/AGENTS.md", "/.gitignore"]
+build.verbose = true
+
+[tool.scikit-build.cmake]
+version = ">=3.18"

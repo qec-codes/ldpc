@@ -1,0 +1,36 @@
+/* The look: a navy band behind the name, burgundy captions and marks, teal links and table heads (colours in conf.py). */
+.sidebar-brand { margin: 0; padding: 1.1rem 1rem; background: var(--color-band); }
+.sidebar-brand-text { margin: 0; font-size: 1.25rem; font-weight: 700; }
+.sidebar-tree .caption { letter-spacing: .06em; }
+.sidebar-tree .current-page > .reference { background: var(--color-current); box-shadow: inset 3px 0 var(--color-accent); }
+article :is(h1, h2, h3) { font-weight: 700; }
+article h1 { font-size: 2.1em; }
+article h2 { font-size: 1.5em; margin: 2.5rem 0 .9rem; padding: 0 0 .3em; border-radius: 0; background: linear-gradient(to right, var(--color-accent) 3rem, var(--color-background-border) 3rem) bottom / 100% 2px no-repeat; }
+article h3 { font-size: 1.2em; }
+table.docutils th { color: var(--color-foreground-primary); border-bottom: 2px solid var(--color-brand-content); }
+@media (max-width: 63em) { .mobile-header { background: var(--color-band); } .mobile-header :is(a, label, .brand, svg) { color: #fff; } }
+/* Tables: small type from the top left. One of six columns or more keeps readable columns and scrolls in its box. */
+table.docutils { margin-left: 0; font-size: var(--font-size--small); }
+table.docutils :is(th, td) { text-align: left; vertical-align: top; }
+table.docutils:has(th:nth-child(6)) :is(th, td) { min-width: 6rem; }
+table.docutils:has(th:nth-child(6)) .text-right { min-width: 3.5rem; }
+/* One of eight columns or more is set tighter, so that it fits beside the side bars. */
+table.docutils:has(th:nth-child(8)) { font-size: 80%; }
+table.docutils:has(th:nth-child(8)) :is(th, td, .text-right) { min-width: 0; padding: 0; }
+table.docutils td code { white-space: nowrap; }
+table.docutils td:last-child code { white-space: normal; }
+/* A page with a figure or such a table takes the width that the side bars leave; its lines of text stay short. */
+.content:has(p > img, th:nth-child(6)) { flex: 1 1 auto; max-width: 62em; }
+article :is(p:not(:has(> img)), ul, ol) { max-width: 46em; }
+/* Figures and scroll bars follow the page's light or dark switch. */
+body { color-scheme: light dark; }
+body[data-theme="light"] { color-scheme: light; }
+body[data-theme="dark"] { color-scheme: dark; }
+/* A figure is as wide as its column. On a phone it keeps a width at which its text can be read, and scrolls in its box. */
+p:has(> img) { overflow-x: auto; }
+p > img { width: 100%; min-width: 38rem; }
+/* Several plots stand side by side where each is large enough to read. */
+p:has(> img + img) { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); gap: .5rem 1.5rem; }
+p:has(> img + img) > img { min-width: 0; }
+/* A method of a decoder that Vibe or a class builds stands alone on its page: its private class name is no help there. */
+dt[id^="ldpc._core._"] > .sig-prename, dt[id^="ldpc.sector._"] > .sig-prename { display: none; }

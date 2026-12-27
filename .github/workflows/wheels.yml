@@ -1,0 +1,363 @@
+name: Wheels
+
+# Builds and tests the wheels: CPython 3.10 to 3.15 on Linux (x86-64 and Arm), macOS (arm64 and x86-64) and Windows
+# (x86-64). The run keeps them in its artifact `wheels`, and publish.yml uploads them.
+#
+# Push a tag that starts with `wheels-`, such as wheels-3.0.0-1, to start it, or use "Run workflow" on the
+# default branch.
+#
+# - Linux uses GCC in the manylinux_2_28 image.
+# - macOS uses Apple's Clang. The OpenMP runtime registers under its own name, so that it can run beside PyTorch's.
+# - Windows uses llvm-mingw, which is Clang with libc++.
+# - tools/wheels/constraints.txt pins the packages that a build needs.
+on:
+  push:
+    tags: ["wheels-*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  # The time written into archives and Windows files. With it, a second build of the same source gives the same files,
+  # but for macOS, where Apple's Clang does not repeat itself.
+  SOURCE_DATE_EPOCH: "1797984000"
+  LLVM: llvm-project-22.1.1.src
+  LLVM_URL: https://github.com/llvm/llvm-project/releases/download/llvmorg-22.1.1
+  LLVM_SHA256: 9c6f37f6f5f68d38f435d25f770fc48c62d92b2412205767a16dac2c942f0c95
+  MINGW: llvm-mingw-20261215-ucrt-x86_64
+  MINGW_URL: https://github.com/mstorsjo/llvm-mingw/releases/download/20261215
+  MINGW_SHA256: 3a8a99a53ba23f48e8f9c41214e3170a97aeb1b0b7d9dd2eb4e2c514669a2797
+
+jobs:
+  linux:
+    name: Linux ${{ matrix.platform.arch }}, Python ${{ matrix.python }}
+    runs-on: ${{ matrix.platform.runner }}
+    container: quay.io/pypa/manylinux_2_28_${{ matrix.platform.arch }}@sha256:${{ matrix.platform.digest }}
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        platform:
+          - arch: x86_64
+            runner: ubuntu-24.04
+            digest: 70ef1f19865cfe172f19bc340a8937d119f29a00822803ae3f1880a6e5ae4de7
+          - arch: aarch64
+            runner: ubuntu-24.04-arm
+            digest: 1f465d74b21124b939ef162897c89b92d97d287e3e82480618edd5a9ae5126a6
+        python: ["3.10", "3.11", "3.12", "3.13", "3.14", "3.15"]
+    env:
+      PYTHON: python${{ matrix.python }}
+      # The largest source takes 3 GB, four compiles together 8 GB; the runner has 16 GB and four processors.
+      CMAKE_BUILD_PARALLEL_LEVEL: 4
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Build the wheel
+        run: |
+          "$PYTHON" -m pip wheel --no-deps --build-constraint tools/wheels/constraints.txt -w dist/raw .
+          auditwheel repair --plat "$AUDITWHEEL_PLAT" -w dist/wheels dist/raw/*.whl
+
+      - name: Build Stim for the tests, where it has no wheel
+        run: |
+          "$PYTHON" -m pip download --no-deps --only-binary :all: -d dist/stim "stim>=1.16" ||
+            "$PYTHON" -m pip wheel --no-deps -w dist/stim "stim>=1.16"
+
+      - name: Test it in a fresh environment
+        run: PIP_FIND_LINKS="$PWD/dist/stim" bash tools/wheels/check.sh "$PYTHON" dist/wheels
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: wheel-linux-${{ matrix.platform.arch }}-${{ matrix.python }}
+          path: dist/wheels/*.whl
+          if-no-files-found: error
+          overwrite: true
+
+  macos-openmp:
+    name: OpenMP runtime, macOS ${{ matrix.arch }}
+    runs-on: xcode-27
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [arm64, x86_64]
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+      MACOSX_DEPLOYMENT_TARGET: "11.0"
+    steps:
+      - name: Fetch the source and the build tools
+        # Not Homebrew's CMake and Python: they can ask for a newer macOS than the runner's.
+        run: |
+          cd "$RUNNER_TEMP"
+          /usr/bin/python3 -m venv tools
+          tools/bin/python -m pip install cmake==4.5.1 ninja==1.13.2
+          curl -fsSLO "$LLVM_URL/$LLVM.tar.xz"
+          echo "$LLVM_SHA256  $LLVM.tar.xz" | shasum -a 256 --check --strict
+          tar -xf "$LLVM.tar.xz" "$LLVM/openmp" "$LLVM/cmake" "$LLVM/llvm/cmake" "$LLVM/llvm/utils/lit"
+          sed -i '' 's/__KMP_REGISTERED_LIB_/__LDPC_REGISTERED_LIB_/g' "$LLVM/openmp/runtime/src/kmp_runtime.cpp"
+
+      - name: Build it
+        # It exports its C entries alone. macOS merges equal C++ symbols of two libraries, and this runtime would
+        # then meet another copy's in one process.
+        run: |
+          export PATH=$RUNNER_TEMP/tools/bin:/usr/bin:/bin:/usr/sbin:/sbin
+          source=$RUNNER_TEMP/$LLVM build=$RUNNER_TEMP/build prefix=$RUNNER_TEMP/omp
+          printf '%s\n' '___kmpc_*' '_omp_*' '_ompc_*' '_kmp_*' > "$RUNNER_TEMP/exports.txt"
+          cmake -G Ninja -S "$source/openmp" -B "$build" -DCMAKE_OSX_ARCHITECTURES=${{ matrix.arch }} \
+            -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$prefix" -DCMAKE_INSTALL_NAME_DIR="$prefix/lib" \
+            -DCMAKE_C_COMPILER=/usr/bin/clang -DCMAKE_CXX_COMPILER=/usr/bin/clang++ \
+            -DCMAKE_C_FLAGS="-ffile-prefix-map=$source/=" -DCMAKE_CXX_FLAGS="-ffile-prefix-map=$source/=" \
+            -DCMAKE_SHARED_LINKER_FLAGS="-Wl,-exported_symbols_list,$RUNNER_TEMP/exports.txt" \
+            -DLIBOMP_ENABLE_SHARED=ON -DLIBOMP_INSTALL_ALIASES=OFF \
+            -DOPENMP_ENABLE_LIBOMPTARGET=OFF -DOPENMP_ENABLE_OMPT_TOOLS=OFF -DLLVM_INCLUDE_TESTS=OFF
+          cmake --build "$build" --target install
+          nm -gU "$prefix/lib/libomp.dylib" > "$RUNNER_TEMP/symbols.txt"
+          ! awk '{print $3}' "$RUNNER_TEMP/symbols.txt" | grep -vE '^_(__kmpc|omp|ompc|kmp)_'
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: openmp-macos-${{ matrix.arch }}
+          path: |
+            ${{ runner.temp }}/omp/include/omp.h
+            ${{ runner.temp }}/omp/lib/libomp.dylib
+          if-no-files-found: error
+          overwrite: true
+
+  macos-build:
+    name: macOS ${{ matrix.platform.arch }}, Python ${{ matrix.python }}, build
+    needs: macos-openmp
+    runs-on: xcode-27
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        # uv's Pythons hold one processor's code each. One for x86_64 runs through Rosetta, and so does its build.
+        platform:
+          - {arch: arm64, uv: aarch64}
+          - {arch: x86_64, uv: x86_64}
+        python: ["3.10.19", "3.11.14", "3.12.12", "3.13.11", "3.14.2", "3.15.3"]
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+      MACOSX_DEPLOYMENT_TARGET: "11.0"
+      # The largest source takes 2 GB, two compiles together 3 GB; the runner has 7 GB and three processors.
+      CMAKE_BUILD_PARALLEL_LEVEL: 2
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: openmp-macos-${{ matrix.platform.arch }}
+          path: ${{ runner.temp }}/omp
+
+      - name: Fetch Python
+        run: |
+          /usr/bin/python3 -m venv "$RUNNER_TEMP/tools"
+          "$RUNNER_TEMP/tools/bin/python" -m pip install uv==0.14.0
+          "$RUNNER_TEMP/tools/bin/uv" venv --seed --managed-python \
+            --python cpython-${{ matrix.python }}-macos-${{ matrix.platform.uv }}-none "$RUNNER_TEMP/python"
+
+      - name: Build the wheel
+        # Homebrew's folders are not on the PATH, so nothing of the runner's own enters the wheel. delocate copies the
+        # OpenMP runtime into it, and names the oldest macOS that every library in it allows.
+        run: |
+          export PATH=$RUNNER_TEMP/python/bin:/usr/bin:/bin:/usr/sbin:/sbin
+          export CC=/usr/bin/clang CXX=/usr/bin/clang++
+          omp=$RUNNER_TEMP/omp
+          python -m pip install "pip>=25.3" delocate==0.13.0
+          python -m pip wheel --no-deps --build-constraint tools/wheels/constraints.txt -w dist/raw . \
+            --config-settings=cmake.build-type=Release \
+            --config-settings=cmake.define.OpenMP_CXX_LIB_NAMES=omp \
+            --config-settings=cmake.define.OpenMP_CXX_FLAGS="-Xpreprocessor -fopenmp -I$omp/include" \
+            --config-settings=cmake.define.OpenMP_omp_LIBRARY="$omp/lib/libomp.dylib"
+          delocate-wheel --require-archs ${{ matrix.platform.arch }} -w dist/wheels dist/raw/*.whl
+          delocate-listdeps --all dist/wheels/*.whl
+          ls dist/wheels/ldpc-*-macosx_11_0_${{ matrix.platform.arch }}.whl
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: untested-macos-${{ matrix.platform.arch }}-${{ matrix.python }}
+          path: dist/wheels/*.whl
+          if-no-files-found: error
+          overwrite: true
+
+  macos:
+    name: macOS ${{ matrix.platform.arch }}, Python ${{ matrix.python }}
+    needs: macos-build
+    # One failed build keeps its own wheel from the tests, not the others.
+    if: ${{ !cancelled() && needs.macos-build.result != 'skipped' }}
+    runs-on: ${{ matrix.platform.runner }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        # The oldest systems that GitHub offers, one on each processor.
+        platform:
+          - {arch: arm64, runner: macos-15}
+          - {arch: x86_64, runner: macos-15-intel}
+        python: ["3.10", "3.11", "3.12", "3.13", "3.14", "3.15"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: untested-macos-${{ matrix.platform.arch }}-${{ matrix.python }}.*
+          path: dist/wheels
+          merge-multiple: true
+
+      - name: Test it in a fresh environment
+        run: bash tools/wheels/check.sh python dist/wheels
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: wheel-macos-${{ matrix.platform.arch }}-${{ matrix.python }}
+          path: dist/wheels/*.whl
+          if-no-files-found: error
+          overwrite: true
+
+  windows-openmp:
+    name: OpenMP runtime, Windows
+    runs-on: windows-2025
+    timeout-minutes: 30
+    steps:
+      - name: Fetch the toolchain and the source
+        run: |
+          cd "$RUNNER_TEMP"
+          curl -fsSLO "$MINGW_URL/$MINGW.zip"
+          curl -fsSLO "$LLVM_URL/$LLVM.tar.xz"
+          printf '%s *%s\n' "$MINGW_SHA256" "$MINGW.zip" "$LLVM_SHA256" "$LLVM.tar.xz" | sha256sum --check --strict
+          7z x -bso0 "$MINGW.zip"
+          python - "$LLVM" <<'PY'
+          import sys, tarfile
+          keep = tuple(f"{sys.argv[1]}/{part}/" for part in ("openmp", "cmake", "runtimes", "llvm/cmake", "llvm/utils/lit"))
+          with tarfile.open(f"{sys.argv[1]}.tar.xz") as source:
+              source.extractall(members=(m for m in source if m.name.startswith(keep)), filter="data")
+          PY
+          sed -i 's/__KMP_REGISTERED_LIB_/__LDPC_REGISTERED_LIB_/g' "$LLVM/openmp/runtime/src/kmp_runtime.cpp"
+          python -m venv tools
+          tools/Scripts/python -m pip install cmake==4.5.1 ninja==1.13.2
+
+      - name: Build it
+        run: |
+          work=$(cygpath -m "$RUNNER_TEMP")
+          temp=$(cygpath -u "$RUNNER_TEMP")
+          export PATH="$temp/$MINGW/bin:$temp/tools/Scripts:$PATH"
+          map="-ffile-prefix-map=$work/$LLVM/openmp=openmp"
+          cmake -G Ninja -S "$work/$LLVM/openmp" -B "$work/build" \
+            -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$work/omp" \
+            -DCMAKE_C_COMPILER=x86_64-w64-mingw32-clang.exe -DCMAKE_CXX_COMPILER=x86_64-w64-mingw32-clang++.exe \
+            -DCMAKE_ASM_MASM_COMPILER=llvm-ml.exe -DLIBOMP_ASMFLAGS=-m64 \
+            -DCMAKE_C_FLAGS="$map" -DCMAKE_CXX_FLAGS="$map" -DCMAKE_SHARED_LINKER_FLAGS=-s \
+            -DLIBOMP_LIB_NAME=ldpc-omp -DLIBOMP_ENABLE_SHARED=ON -DLIBOMP_INSTALL_ALIASES=OFF \
+            -DOPENMP_ENABLE_LIBOMPTARGET=OFF -DOPENMP_ENABLE_OMPT_TOOLS=OFF -DLLVM_INCLUDE_TESTS=OFF \
+            -DCMAKE_CXX_SCAN_FOR_MODULES=OFF
+          cmake --build "$work/build" --target install
+          grep -q 'a team with %1!d! threads' "$work/build/runtime/src/kmp_i18n_default.inc"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: openmp-windows
+          path: |
+            ${{ runner.temp }}/omp/bin/ldpc-omp.dll
+            ${{ runner.temp }}/omp/lib/ldpc-omp.dll.a
+            ${{ runner.temp }}/omp/include/omp.h
+          if-no-files-found: error
+          overwrite: true
+
+  windows:
+    name: Windows x86-64, Python ${{ matrix.python }}
+    needs: windows-openmp
+    runs-on: windows-2025
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        # Full versions, because Python's headers are compiled into the modules.
+        python: ["3.10.11", "3.11.9", "3.12.10", "3.13.17", "3.14.11", "3.15.3"]
+    env:
+      # The largest source takes 3 GB; the runner has 16 GB and four processors.
+      CMAKE_BUILD_PARALLEL_LEVEL: 4
+    steps:
+      - name: Keep the line ends of the repository
+        run: git config --global core.autocrlf false
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: openmp-windows
+          path: ${{ runner.temp }}/omp
+
+      - name: Fetch the toolchain
+        run: |
+          cd "$RUNNER_TEMP"
+          curl -fsSLO "$MINGW_URL/$MINGW.zip"
+          echo "$MINGW_SHA256 *$MINGW.zip" | sha256sum --check --strict
+          7z x -bso0 "$MINGW.zip"
+
+      - name: Build the wheel
+        # The PATH holds the toolchain, Python and Windows, so that CMake and Ninja are those of constraints.txt.
+        run: |
+          python -m pip install "pip>=25.3"
+          omp=$(cygpath -m "$RUNNER_TEMP/omp")
+          toolchain=$(cygpath -u "$RUNNER_TEMP")/$MINGW/bin
+          export PATH="$toolchain:$(dirname "$(command -v python)"):/c/Windows/System32:/c/Windows"
+          export CC=x86_64-w64-mingw32-clang.exe CXX=x86_64-w64-mingw32-clang++.exe CMAKE_GENERATOR=Ninja
+          python -m pip wheel --no-deps --build-constraint tools/wheels/constraints.txt -w dist/wheels . \
+            --config-settings=cmake.define.CMAKE_CXX_SCAN_FOR_MODULES=OFF \
+            --config-settings=cmake.define.OpenMP_CXX_LIB_NAMES=omp \
+            --config-settings=cmake.define.OpenMP_CXX_FLAGS="-fopenmp=libomp -I$omp/include" \
+            --config-settings=cmake.define.OpenMP_omp_LIBRARY="$omp/lib/ldpc-omp.dll.a"
+
+      - name: Test it in a fresh environment
+        run: bash tools/wheels/check.sh python dist/wheels
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: wheel-windows-x86_64-${{ matrix.python }}
+          path: dist/wheels/*.whl
+          if-no-files-found: error
+          overwrite: true
+
+  collect:
+    name: All wheels and their checksums
+    needs: [linux, macos, windows]
+    # Also after a failure, so that a platform whose six wheels stand can be published. The job then fails itself.
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: wheel-*
+          path: dist/wheels
+          merge-multiple: true
+
+      - name: Write SHA256SUMS
+        run: |
+          cd dist/wheels
+          sha256sum -- *.whl | tee SHA256SUMS
+          { echo '```'; cat SHA256SUMS; echo '```'; echo "sha256 of SHA256SUMS: $(sha256sum < SHA256SUMS | cut -c1-64)"; } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: wheels
+          path: dist/wheels
+          if-no-files-found: error
+          overwrite: true
+
+      - name: Compare the set with the one to publish
+        run: python3 tools/wheels/contents.py dist/wheels

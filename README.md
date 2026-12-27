@@ -1,119 +1,82 @@
-## LDPC: Software for Decoding Classical and Quantum Codes
+# ldpc
 
-LDPC Version 2: A C++ rewrite of the `LDPCv1` package for decoding low density parity check checks.
-Warning, whilst efforts have been made to provide backwards compatability with LDPCv1, the new version may introduce breaking changes.
+`ldpc` decodes quantum and classical error-correcting codes. Given a Stim circuit, it predicts the logical flips of each
+shot. Given a parity-check matrix, it finds the errors. It runs on the CPU and on NVIDIA GPUs.
+
+Guides, API reference and benchmarks: [qec.codes/ldpc](https://qec.codes/ldpc/).
+
+```bash
+python -m pip install "ldpc[examples]"
+```
+
+This installs Stim, Sinter and SciPy for the examples. `ldpc` itself needs only NumPy. The PyPI packages run on the CPU. For
+CUDA support, [build from the repository](docs/gpu.md#building-with-cuda). See [Installation](docs/installation.md) for
+supported systems.
+
+## Decode a circuit
+
+Pass the circuit itself. `Vibe` uses it to split the detectors into [X and Z sectors](docs/sector_passing.md) and decodes them
+in turn, which is much faster than decoding the whole matrix and usually fails less often.
+
+```python
+import ldpc
+import stim
+
+circuit = stim.Circuit.generated("surface_code:rotated_memory_x", distance=3, rounds=6,
+                                 after_clifford_depolarization=0.001)
+sampler = circuit.compile_detector_sampler(seed=1)
+dets, actual = sampler.sample(100_000, separate_observables=True)
+predicted = ldpc.Vibe(circuit).batch_decode(dets)
+failures = (predicted != actual).any(axis=1)
+print(failures.sum(), "of", len(failures), "shots failed")
+```
+
+## Decode a matrix
+
+`channel_probs` is the error probability, given as one number or one per column.
+
+```python
+import ldpc
+import numpy as np
+
+H = np.array([[1, 1, 0], [0, 1, 1]])
+syndromes = np.array([[1, 0], [1, 1], [0, 0]])
+corrections = ldpc.Vibe(H, channel_probs=0.05).batch_decode(syndromes)
+print(corrections)
+```
+
+## Decoders
+
+| Class | What it does |
+| --- | --- |
+| [`Vibe`](docs/vibe.md) | Runs several belief propagation (BP) decoders on each shot. Start here |
+| [`BpLsdDecoder`, `BpOsdDecoder`](docs/repair.md) | Runs one BP decoder and repairs unconverged shots with LSD or OSD |
+| [`BpDecoder`](docs/bp.md) | Runs BP only |
+| [`SinterDecoder`](docs/sinter.md) | Runs any of these in Sinter |
+
+`ldpc.recommended.tune(circuit)` searches for better settings on [your own circuit](docs/choosing.md#tuning-on-your-own-circuit).
 
 ## Documentation
 
-The documentation for `LDPCv2` can be found [here](https://roffe.eu/software/ldpc)
+- **Start:** [notebook](examples/getting_started.ipynb) ([on a GPU](examples/getting_started_gpu.ipynb)), [quick start](docs/usage.md),
+  [choosing a decoder](docs/choosing.md), [migrating from ldpc v2](docs/from_v2.md).
+- **Guides:** [sector passing](docs/sector_passing.md), [layers](docs/layers.md), [sliding windows](docs/windows.md),
+  [CUDA](docs/gpu.md), [C++](docs/cpp.md), [the command line](docs/usage.md#decoding-a-file-from-the-command-line),
+  [results](docs/results.md), [quantisation](docs/quantization.md).
+- **Reference:** [API](docs/sphinx/api/index.rst), [options](docs/options.md), [benchmarks](docs/benchmarks.md),
+  [tools for codes, GF(2) and error models](docs/usage.md#tools-around-a-decoder), [papers](docs/sphinx/references.rst).
+- **Repository:** [examples](examples), [circuits](stim_circuits/README.md), [contributing](docs/contributing.md).
 
-## Installation
+## Citing
 
-The easiest way to install the package is via pip. Python versions `>=3.10` are supported.
+Please cite the paper for each method you use ([BibTeX](docs/sphinx/references.rst#citing-ldpc)):
 
-```pip install -U ldpc```
+- **`Vibe`, and refinement of LSD or OSD:** Koutsioumpas et al.,
+  [Colour codes reach surface code performance using Vibe decoding](https://arxiv.org/abs/2508.15743) (2025).
+- **LSD:** Hillmann et al., [Localized statistics decoding for quantum low-density parity-check
+  codes](https://doi.org/10.1038/s41467-025-63214-7), Nature Communications 16, 8214 (2025).
+- **BP and BP+OSD:** Roffe et al., [Decoding across the quantum low-density parity-check code
+  landscape](https://doi.org/10.1103/PhysRevResearch.2.043423), Physical Review Research 2, 043423 (2020).
 
-## Python - Installation from source
-
-The C++ source code can be found in src_cpp. Python bindings are implemented using Cython and can be found in src/ldpc. To install the Python version of the repository follows the instructions below: 
-
-- Download the repo.
-- Navigate to the root.
-- Pip install with `python>=3.10`.
-Note: installation requires a `C` compiler. Eg. `gcc` on Linux or `clang` on Windows.
-
-```
-git clone git@github.com:quantumgizmos/ldpc_v2.git
-cd ldpc
-pip install -Ue .
-```
-
-## LDPCv1
-If your package requires LDPCv1, this can be installed from PyPi as follows:
-
-```pip install -U ldpc==0.1.60```
-
-## New features
-
-- A new C++ template class `GF2Sparse`. This is a more flexible implementation of the `mod2sparse` data structure used in the LDPCv1. This will make it much easier to expand the package.
-- Serial schedules for the BP decoder.
-- Run-time improvements for BP+OSD OSD-0. The decoder now implements the fast-syndrome OSD-0 implementation (https://arxiv.org/abs/1904.02703), where Gaussian elimination is terminated as soon as the syndrome becomes linearly dependent on the reduced columns.
-- BP+LSD: Belief propagation plus localised statistics decoding. A parallel decoding algorithm that matches the perforance of BP+OSD. Note that the version implemented currenlty runs in serial. We are working on the parallel version! See our paper: https://arxiv.org/abs/2406.18655
-- The union-find matching decoder (https://arxiv.org/abs/1709.06218). This is an implementation of the Delfosse-Nickerson union-find decoder that is suitable for decoding surface codes and other codes with "matchable" syndromes.
-- The BeliefFind decoder. A decoder that first runs belief propagation, and falls back on union-find if if the BP decoder fails to converge as proposed by Oscar Higgott in https://arxiv.org/abs/2203.04948
-- Flip and P-flip decoders as introduced by Thomas Scruby in https://arxiv.org/abs/2212.06985.
-- Improved GF2 linear algebra routines (useful for computing code parameters)
-
-## ToDos
-
-`LDPCv2` is still a work in progress. Ongoing projects are listed below:
-- Implement parallel version of BP+LSD algorithm using OpenMP.
-- Improve support for parallel processing across the package.
-- More decoders could be implemented (eg. small set-flip, https://arxiv.org/abs/1810.03681)
-- Stabiliser inactivation BP (https://arxiv.org/abs/2205.06125)
-- Generalised BP (https://arxiv.org/abs/2212.03214)
-- Functions need to be properly documented (in progress)
-- Further STIM integration
-- More functionality for studying classical codes. Eg. support for received vector decoding and the AWGN noise channel.
-
-## BP+LSD Quickstart
-
-Usage of the new BP+LSD decoder from https://arxiv.org/abs/2406.18655. Similar to BP+OSD, the LSD decoder can be applied to any parity check matrix. We recommend you start with `lsd_order=0`. The speed/accuracy trade-off for higher order values can be explored from there. Example below:
-
-```python
-import numpy as np
-import ldpc.codes
-from ldpc.bplsd_decoder import BpLsdDecoder
-
-H = ldpc.codes.hamming_code(5)
-
-## The
-bp_osd = BpLsdDecoder(
-            H,
-            error_rate = 0.1,
-            bp_method = 'product_sum',
-            max_iter = 2,
-            schedule = 'serial',
-            lsd_method = 'lsd_cs',
-            lsd_order = 0
-        )
-
-syndrome = np.random.randint(size=H.shape[0], low=0, high=2).astype(np.uint8)
-
-print(f"Syndrome: {syndrome}")
-decoding = bp_osd.decode(syndrome)
-print(f"Decoding: {decoding}")
-decoding_syndrome = H@decoding % 2
-print(f"Decoding syndrome: {decoding_syndrome}")
-``` 
-
-## Attribution
-
-If you use this software in your research please cite as follows:
-
-```
-@software{Roffe_LDPC_Python_tools_2022,
-author = {Roffe, Joschka},
-title = {{LDPC: Python tools for low density parity check codes}},
-url = {https://pypi.org/project/ldpc/},
-year = {2022}
-}
-```
-
-If you have used the BP+OSD class for quantum error correction, please also cite the following paper:
-
-```
-@article{roffe_decoding_2020,
-   title={Decoding across the quantum low-density parity-check code landscape},
-   volume={2},
-   ISSN={2643-1564},
-   url={http://dx.doi.org/10.1103/PhysRevResearch.2.043423},
-   DOI={10.1103/physrevresearch.2.043423},
-   number={4},
-   journal={Physical Review Research},
-   publisher={American Physical Society (APS)},
-   author={Roffe, Joschka and White, David R. and Burton, Simon and Campbell, Earl},
-   year={2020},
-   month={Dec}
-}
-```
+`ldpc` 3 is by Stergios Koutsioumpas, Holly Farler and Joschka Roffe, under the MIT licence ([LICENSE](LICENSE),
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)).

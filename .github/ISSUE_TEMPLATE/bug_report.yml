@@ -1,0 +1,52 @@
+name: Bug report
+description: Report a wrong result, a crash, a refused call or a failed installation.
+title: "[Bug] "
+labels: [bug]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: What is wrong?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Reproduction
+      description: Provide the smallest command, Python snippet, circuit, PCM, or syndrome batch that reproduces the problem.
+      value: |
+        1. Install/build with:
+        2. Run:
+        3. Observe:
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Commit or package version
+      placeholder: main@<sha> or ldpc <version>
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      value: |
+        - OS:
+        - Python:
+        - Compiler:
+        - CMake:
+        - NumPy:
+        - OpenMP enabled:
+        - GPU/CUDA, if relevant:

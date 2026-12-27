@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 810 386" width="810" height="386" role="img" aria-label="One syndrome on a planar code, solved three ways. OSD-0 and LSD-0 stop at the same first solution, seven faults. Refinement flips a loop of four faults: three leave the correction, one joins it, five are left. A higher order tries spare faults and keeps the best solution, the same five faults.">
+<style>
+.page{fill:#ffffff}.ink{fill:#191919}.ink2{fill:#595959}.box{fill:#f4f4f1;stroke:#b5b4aa}.zero{fill:#e3eefc;stroke:#257de0}.one{fill:#f1f1ee;stroke:#767676}
+.link{stroke:#767676;fill:none}.head{fill:#767676}.ghost{fill:none;stroke:#d3d2ca}.edge{stroke:#d3d2ca;fill:none}.spare{stroke:#595959;fill:none}.fix{stroke:#257de0;fill:none}.out{stroke:#8a4fd0;fill:none}.hot{fill:#dc3e15}.cold{fill:#ffffff;stroke:#a5a49a}.big{font-size:20px;font-weight:600}.loop{fill:#efe6fa}
+text{font-family:system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-size:16px}.strong{font-weight:600}
+@media (prefers-color-scheme: dark){.page{fill:#0d1117}.ink{fill:#efefef}.ink2{fill:#a8a8a8}.box{fill:#161b22;stroke:#52514e}.zero{fill:#11294a;stroke:#4c9df5}
+.one{fill:#1b1f24;stroke:#8f8f8f}.link{stroke:#8f8f8f}.head{fill:#8f8f8f}.ghost{stroke:#3a3f46}.edge{stroke:#3a3f46}.spare{stroke:#a8a8a8}.fix{stroke:#4c9df5}.out{stroke:#b98cf0}.hot{fill:#f05301}.cold{fill:#0d1117;stroke:#7d8188}.loop{fill:#2a1d42}}
+</style>
+<rect width="810" height="386" class="page"/>
+<text x="14" y="28" class="ink big">OSD-0 or LSD-0</text>
+<text x="14" y="52" class="ink2">the first solution</text>
+<text x="14" y="74" class="ink strong">7 faults</text>
+<path d="M14 114L56 114M56 114L98 114M98 114L140 114M140 114L182 114M182 114L224 114M224 114L266 114M14 156L56 156M56 156L98 156M98 156L140 156M140 156L182 156M182 156L224 156M224 156L266 156M14 198L56 198M56 198L98 198M98 198L140 198M140 198L182 198M182 198L224 198M224 198L266 198M14 240L56 240M56 240L98 240M98 240L140 240M140 240L182 240M182 240L224 240M224 240L266 240M14 282L56 282M56 282L98 282M98 282L140 282M140 282L182 282M182 282L224 282M224 282L266 282M14 324L56 324M56 324L98 324M98 324L140 324M140 324L182 324M182 324L224 324M224 324L266 324M56 114L56 156M98 114L98 156M140 114L140 156M182 114L182 156M224 114L224 156M56 156L56 198M98 156L98 198M140 156L140 198M182 156L182 198M224 156L224 198M56 198L56 240M98 198L98 240M140 198L140 240M182 198L182 240M224 198L224 240M56 240L56 282M98 240L98 282M140 240L140 282M182 240L182 282M224 240L224 282M56 282L56 324M98 282L98 324M140 282L140 324M182 282L182 324M224 282L224 324" class="edge" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M98 114L140 114M56 198L98 198M98 198L140 198M98 240L140 240M56 156L56 198M182 156L182 198M98 198L98 240" class="fix" stroke-width="4.66667" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="56" cy="114" r="2.6" class="cold" stroke-width="1.4"/>
+<circle cx="98" cy="114" r="5.4" class="hot"/>
+<circle cx="140" cy="114" r="5.4" class="hot"/>
+<circle cx="182" cy="114" r="2.6" class="cold" stroke-width="1.4"/>
+<circle cx="224" cy="114" r="2.6" class="cold" stroke-width="1.4"/>
+<circle cx="56" cy="156" r="5.4" class="hot"/>
+<circle cx="98" cy="156" r="2.6" class="cold" stroke-width="1.4"/>
+<circle cx="140" cy="156" r="2.6" class="cold" stroke-width="1.4"/>
+<circle cx="182" cy="156" r="5.4" class="hot"/>
+<circle cx="224" cy="156" r="2.6" class="cold" stroke-width="1.4"/>
+<circle cx="56" cy="198" r="2.6" class="cold" stroke-width="1.4"/>
+<circle cx="98" cy="198" r="5.4" class="hot"/>
+<circle cx="140" cy="198" r="5.4" class="hot"/>
+<circle cx="182" cy="198" r="5.4" class="hot"/>
+<circle cx="224" cy="198" r="2.6" class="cold" stroke-width="1.4"/>
+<circle cx="56" cy="240" r="2.6" class="cold" stroke-width="1.4"/>
+<circle cx="98" cy="240" r="2.6" class="cold" stroke-width="1.4"/>
+<circle cx="140" cy="240" r="5.4" class="hot"/>
+<circle cx="182" cy="240" r="2.6" class="cold" stroke-width="1.4"/>
+<circle cx="224" cy="240" r="2.6" class="cold" stroke-width="1.4"/>
+<circle cx="56" cy="282" r="2.6" class="cold" stroke-width="1.4"/>
+<circle cx="98" cy="282" r="2.6" class="cold" stroke-width="1.4"/>
+<circle cx="140" cy="282" r="2.6" class="cold" stroke-width="1.4"/>
+<circle cx="182" cy="282" r="2.6" class="cold" stroke-width="1.4"/>
+<circle cx="224" cy="282" r="2.6" class="cold" stroke-width="1.4"/>
+<circle cx="56" cy="324" r="2.6" class="cold" stroke-width="1.4"/>
+<circle cx="98" cy="324" r="2.6" class="cold" stroke-width="1.4"/>
+<circle cx="140" cy="324" r="2.6" class="cold" stroke-width="1.4"/>
+<circle cx="182" cy="324" r="2.6" class="cold" stroke-width="1.4"/>
+<circle cx="224" cy="324" r="2.6" class="cold" stroke-width="1.4"/>
+<text x="284" y="28" class="ink big">Refinement</text>
+<text x="284" y="52" class="ink2">flips a loop while that helps</text>
+<text x="284" y="74" class="ink strong">5 faults</text>
+<rect x="368" y="198" width="42" height="42" rx="0" class="loop"/>
+<path d="M284 114L326 114M326 114L368 114M368 114L410 114M410 114L452 114M452 114L494 114M494 114L536 114M284 156L326 156M326 156L368 156M368 156L410 156M410 156L452 156M452 156L494 156M494 156L536 156M284 198L326 198M326 198L368 198M368 198L410 198M410 198L452 198M452 198L494 198M494 198L536 198M284 240L326 240M326 240L368 240M368 240L410 240M410 240L452 240M452 240L494 240M494 240L536 240M284 282L326 282M326 282L368 282M368 282L410 282M410 282L452 282M452 282L494 282M494 282L536 282M284 324L326 324M326 324L368 324M368 324L410 324M410 324L452 324M452 324L494 324M494 324L536 324M326 114L326 156M368 114L368 156M410 114L410 156M452 114L452 156M494 114L494 156M326 156L326 198M368 156L368 198M410 156L410 198M452 156L452 198M494 156L494 198M326 198L326 240M368 198L368 240M410 198L410 240M452 198L452 240M494 198L494 240M326 240L326 282M368 240L368 282M410 240L410 282M452 240L452 282M494 240L494 282M326 282L326 324M368 282L368 324M410 282L410 324M452 282L452 324M494 282L494 324" class="edge" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M368 198L410 198M368 240L410 240M368 198L368 240" class="out" stroke-width="3.11111" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0.4 7.6"/>
+<path d="M368 114L410 114M326 198L368 198M326 156L326 198M452 156L452 198M410 198L410 240" class="fix" stroke-width="4.66667" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="326" cy="114" r="2.6" class="cold" stroke-width="1.4"/>
+<circle cx="368" cy="114" r="5.4" class="hot"/>
+<circle cx="410" cy="114" r="5.4" class="hot"/>
+<circle cx="452" cy="114" r="2.6" class="cold" stroke-width="1.4"/>
+<circle cx="494" cy="114" r="2.6" class="cold" stroke-width="1.4"/>
+<circle cx="326" cy="156" r="5.4" class="hot"/>
+<circle cx="368" cy="156" r="2.6" class="cold" stroke-width="1.4"/>
+<circle cx="410" cy="156" r="2.6" class="cold" stroke-width="1.4"/>
+<circle cx="452" cy="156" r="5.4" class="hot"/>
+<circle cx="494" cy="156" r="2.6" class="cold" stroke-width="1.4"/>
+<circle cx="326" cy="198" r="2.6" class="cold" stroke-width="1.4"/>
+<circle cx="368" cy="198" r="5.4" class="hot"/>
+<circle cx="410" cy="198" r="5.4" class="hot"/>
+<circle cx="452" cy="198" r="5.4" class="hot"/>
+<circle cx="494" cy="198" r="2.6" class="cold" stroke-width="1.4"/>
+<circle cx="326" cy="240" r="2.6" class="cold" stroke-width="1.4"/>
+<circle cx="368" cy="240" r="2.6" class="cold" stroke-width="1.4"/>
+<circle cx="410" cy="240" r="5.4" class="hot"/>
+<circle cx="452" cy="240" r="2.6" class="cold" stroke-width="1.4"/>
+<circle cx="494" cy="240" r="2.6" class="cold" stroke-width="1.4"/>
+<circle cx="326" cy="282" r="2.6" class="cold" stroke-width="1.4"/>
+<circle cx="368" cy="282" r="2.6" class="cold" stroke-width="1.4"/>
+<circle cx="410" cy="282" r="2.6" class="cold" stroke-width="1.4"/>
+<circle cx="452" cy="282" r="2.6" class="cold" stroke-width="1.4"/>
+<circle cx="494" cy="282" r="2.6" class="cold" stroke-width="1.4"/>
+<circle cx="326" cy="324" r="2.6" class="cold" stroke-width="1.4"/>
+<circle cx="368" cy="324" r="2.6" class="cold" stroke-width="1.4"/>
+<circle cx="410" cy="324" r="2.6" class="cold" stroke-width="1.4"/>
+<circle cx="452" cy="324" r="2.6" class="cold" stroke-width="1.4"/>
+<circle cx="494" cy="324" r="2.6" class="cold" stroke-width="1.4"/>
+<text x="554" y="28" class="ink big">Higher order</text>
+<text x="554" y="52" class="ink2">tries spare faults, keeps the best</text>
+<text x="554" y="74" class="ink strong">5 faults</text>
+<path d="M554 114L596 114M596 114L638 114M638 114L680 114M680 114L722 114M722 114L764 114M764 114L806 114M554 156L596 156M596 156L638 156M638 156L680 156M680 156L722 156M722 156L764 156M764 156L806 156M554 198L596 198M596 198L638 198M638 198L680 198M680 198L722 198M722 198L764 198M764 198L806 198M554 240L596 240M596 240L638 240M638 240L680 240M680 240L722 240M722 240L764 240M764 240L806 240M554 282L596 282M596 282L638 282M638 282L680 282M680 282L722 282M722 282L764 282M764 282L806 282M554 324L596 324M596 324L638 324M638 324L680 324M680 324L722 324M722 324L764 324M764 324L806 324M596 114L596 156M638 114L638 156M680 114L680 156M722 114L722 156M764 114L764 156M596 156L596 198M638 156L638 198M680 156L680 198M722 156L722 198M764 156L764 198M596 198L596 240M638 198L638 240M680 198L680 240M722 198L722 240M764 198L764 240M596 240L596 282M638 240L638 282M680 240L680 282M722 240L722 282M764 240L764 282M596 282L596 324M638 282L638 324M680 282L680 324M722 282L722 324M764 282L764 324" class="edge" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M638 156L638 198M554 198L596 198M596 114L596 156" class="spare" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 6"/>
+<path d="M638 198L680 198M638 240L680 240M638 198L638 240" class="out" stroke-width="3.11111" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0.4 7.6"/>
+<path d="M638 114L680 114M596 198L638 198M596 156L596 198M722 156L722 198M680 198L680 240" class="fix" stroke-width="4.66667" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="596" cy="114" r="2.6" class="cold" stroke-width="1.4"/>
+<circle cx="638" cy="114" r="5.4" class="hot"/>
+<circle cx="680" cy="114" r="5.4" class="hot"/>
+<circle cx="722" cy="114" r="2.6" class="cold" stroke-width="1.4"/>
+<circle cx="764" cy="114" r="2.6" class="cold" stroke-width="1.4"/>
+<circle cx="596" cy="156" r="5.4" class="hot"/>
+<circle cx="638" cy="156" r="2.6" class="cold" stroke-width="1.4"/>
+<circle cx="680" cy="156" r="2.6" class="cold" stroke-width="1.4"/>
+<circle cx="722" cy="156" r="5.4" class="hot"/>
+<circle cx="764" cy="156" r="2.6" class="cold" stroke-width="1.4"/>
+<circle cx="596" cy="198" r="2.6" class="cold" stroke-width="1.4"/>
+<circle cx="638" cy="198" r="5.4" class="hot"/>
+<circle cx="680" cy="198" r="5.4" class="hot"/>
+<circle cx="722" cy="198" r="5.4" class="hot"/>
+<circle cx="764" cy="198" r="2.6" class="cold" stroke-width="1.4"/>
+<circle cx="596" cy="240" r="2.6" class="cold" stroke-width="1.4"/>
+<circle cx="638" cy="240" r="2.6" class="cold" stroke-width="1.4"/>
+<circle cx="680" cy="240" r="5.4" class="hot"/>
+<circle cx="722" cy="240" r="2.6" class="cold" stroke-width="1.4"/>
+<circle cx="764" cy="240" r="2.6" class="cold" stroke-width="1.4"/>
+<circle cx="596" cy="282" r="2.6" class="cold" stroke-width="1.4"/>
+<circle cx="638" cy="282" r="2.6" class="cold" stroke-width="1.4"/>
+<circle cx="680" cy="282" r="2.6" class="cold" stroke-width="1.4"/>
+<circle cx="722" cy="282" r="2.6" class="cold" stroke-width="1.4"/>
+<circle cx="764" cy="282" r="2.6" class="cold" stroke-width="1.4"/>
+<circle cx="596" cy="324" r="2.6" class="cold" stroke-width="1.4"/>
+<circle cx="638" cy="324" r="2.6" class="cold" stroke-width="1.4"/>
+<circle cx="680" cy="324" r="2.6" class="cold" stroke-width="1.4"/>
+<circle cx="722" cy="324" r="2.6" class="cold" stroke-width="1.4"/>
+<circle cx="764" cy="324" r="2.6" class="cold" stroke-width="1.4"/>
+<text x="545" y="28" text-anchor="end" class="ink2">or</text>
+<circle cx="26" cy="363" r="7" class="hot"/>
+<text x="47" y="368" class="ink2">unsatisfied check</text>
+<path d="M206 363L230 363" class="fix" stroke-width="6" stroke-linecap="round"/>
+<text x="239" y="368" class="ink2">in the correction</text>
+<path d="M396 363L420 363" class="out" stroke-width="4" stroke-dasharray="0.4 7.6" stroke-linecap="round"/>
+<text x="429" y="368" class="ink2">taken out</text>
+<path d="M534 363L564 363" class="spare" stroke-width="3" stroke-dasharray="6 6" stroke-linecap="round"/>
+<text x="573" y="368" class="ink2">other spare fault, tried</text>
+</svg>
