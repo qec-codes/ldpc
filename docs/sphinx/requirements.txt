@@ -1,0 +1,3 @@
+Sphinx>=8,<10
+myst-parser>=5.2
+furo>=2024.8.6

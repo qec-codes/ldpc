@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 810 532" width="810" height="532" role="img" aria-label="One shot on the eight paths of Vibe. The paths differ in the order of the checks and in soft or hard input for pass 3; the passes, tests and repairs follow the same rules on all. The result of path 2 has the lowest weight and is the prediction">
+<style>
+.page{fill:#ffffff}.ink{fill:#191919}.ink2{fill:#595959}.box{fill:#f4f4f1;stroke:#b5b4aa}.zero{fill:#e3eefc;stroke:#257de0}.one{fill:#f1f1ee;stroke:#767676}
+.link{stroke:#767676;fill:none}.head{fill:#767676}.ghost{fill:none;stroke:#d3d2ca}.solved{fill:#257de0}.left{fill:#fbc9ad}.fixed{fill:#e3eefc;stroke:#257de0}.on{fill:#ffffff}.dk{fill:#191919}.good{fill:none;stroke:#257de0}.ghead{fill:#257de0}.bad{fill:none;stroke:#dc3e15}.bhead{fill:#dc3e15}.lane{fill:none;stroke:#b5b4aa}.sign{fill:none;stroke:#595959}.signf{fill:#595959}.band{fill:#eef4fd}.big{font-size:20px;font-weight:600}
+text{font-family:system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-size:16px}.strong{font-weight:600}
+@media (prefers-color-scheme: dark){.page{fill:#0d1117}.ink{fill:#efefef}.ink2{fill:#a8a8a8}.box{fill:#161b22;stroke:#52514e}.zero{fill:#11294a;stroke:#4c9df5}
+.one{fill:#1b1f24;stroke:#8f8f8f}.link{stroke:#8f8f8f}.head{fill:#8f8f8f}.ghost{stroke:#3a3f46}.solved{fill:#4c9df5}.left{fill:#7c4327}.fixed{fill:#11294a;stroke:#4c9df5}.on{fill:#0d1117}.dk{fill:#efefef}.good{stroke:#4c9df5}.ghead{fill:#4c9df5}.bad{stroke:#f05301}.bhead{fill:#f05301}.lane{stroke:#5a5f66}.sign{stroke:#a8a8a8}.signf{fill:#a8a8a8}.band{fill:#141d2b}}
+</style>
+<defs><marker id="s" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="10" markerHeight="10" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" class="signf"/></marker><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="12" markerHeight="12" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" class="head"/></marker><marker id="b" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="14" markerHeight="14" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" class="ghead"/></marker><marker id="c" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="12" markerHeight="12" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" class="bhead"/></marker></defs>
+<rect width="810" height="532" class="page"/>
+<text x="132" y="22" text-anchor="middle" class="ink big">What differs</text>
+<path d="M58 32L206 32" class="lane" stroke-width="1.6"/>
+<text x="416" y="22" text-anchor="middle" class="ink big">Passes and repairs</text>
+<path d="M214 32L618 32" class="lane" stroke-width="1.6"/>
+<text x="717" y="22" text-anchor="middle" class="ink big">The choice</text>
+<path d="M632 32L802 32" class="lane" stroke-width="1.6"/>
+<path d="M375 46L375 424" class="lane" stroke-width="1.6" stroke-dasharray="3 4"/>
+<path d="M539 46L539 424" class="lane" stroke-width="1.6" stroke-dasharray="3 4"/>
+<text x="8" y="56" class="ink strong">Path</text>
+<text x="58" y="56" class="ink strong">Order</text>
+<text x="58" y="76" class="ink2">of checks</text>
+<text x="139" y="56" class="ink strong">Input</text>
+<text x="139" y="76" class="ink2">of pass 3</text>
+<text x="254" y="56" text-anchor="middle" class="ink strong">Pass 1</text>
+<text x="254" y="76" text-anchor="middle" class="ink2">logical</text>
+<text x="254" y="96" text-anchor="middle" class="ink2">1 iteration</text>
+<text x="332" y="56" text-anchor="middle" class="ink strong">Pass 2</text>
+<text x="332" y="76" text-anchor="middle" class="ink2">other</text>
+<text x="332" y="96" text-anchor="middle" class="ink2">up to 2</text>
+<text x="418" y="56" text-anchor="middle" class="ink strong">LSD-0</text>
+<text x="418" y="76" text-anchor="middle" class="ink2">other</text>
+<text x="418" y="96" text-anchor="middle" class="ink2">hard only</text>
+<text x="496" y="56" text-anchor="middle" class="ink strong">Pass 3</text>
+<text x="496" y="76" text-anchor="middle" class="ink2">logical</text>
+<text x="496" y="96" text-anchor="middle" class="ink2">up to 4</text>
+<text x="582" y="56" text-anchor="middle" class="ink strong">LSD-0</text>
+<text x="582" y="76" text-anchor="middle" class="ink2">logical</text>
+<text x="582" y="96" text-anchor="middle" class="ink2">if needed</text>
+<text x="674" y="56" text-anchor="end" class="ink strong">Weight</text>
+<rect x="2" y="189" width="704" height="34" rx="6" class="band"/>
+<text x="8" y="132" class="ink">0</text>
+<text x="58" y="132" class="ink">A</text>
+<path d="M77 126L103 126" class="sign" stroke-width="1.8" marker-end="url(#s)"/>
+<text x="139" y="132" class="ink">soft</text>
+<path d="M282 126L632 126" class="lane" stroke-width="1.6"/>
+<path d="M679 126L705 126" class="lane" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="226" y="112" width="56" height="28" rx="5" class="left"/>
+<text x="254" y="132" text-anchor="middle" class="dk">2</text>
+<rect x="304" y="112" width="56" height="28" rx="5" class="solved"/>
+<text x="332" y="132" text-anchor="middle" class="on strong">0</text>
+<rect x="468" y="112" width="56" height="28" rx="5" class="left"/>
+<text x="496" y="132" text-anchor="middle" class="dk">2</text>
+<rect x="554" y="112" width="56" height="28" rx="5" class="fixed" stroke-width="1.6"/>
+<text x="582" y="132" text-anchor="middle" class="ink strong">0</text>
+<text x="674" y="132" text-anchor="end" class="ink">25.4</text>
+<text x="8" y="168" class="ink">1</text>
+<text x="58" y="168" class="ink">A</text>
+<path d="M103 162L77 162" class="sign" stroke-width="1.8" marker-end="url(#s)"/>
+<text x="139" y="168" class="ink">hard</text>
+<path d="M282 162L632 162" class="lane" stroke-width="1.6"/>
+<path d="M679 162L705 162" class="lane" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="226" y="148" width="56" height="28" rx="5" class="solved"/>
+<text x="254" y="168" text-anchor="middle" class="on strong">0</text>
+<rect x="304" y="148" width="56" height="28" rx="5" class="solved"/>
+<text x="332" y="168" text-anchor="middle" class="on strong">0</text>
+<text x="674" y="168" text-anchor="end" class="ink">29.2</text>
+<text x="8" y="212" class="ink strong">2</text>
+<text x="58" y="212" class="ink strong">B</text>
+<path d="M77 206L103 206" class="sign" stroke-width="1.8" marker-end="url(#s)"/>
+<text x="139" y="212" class="ink strong">soft</text>
+<path d="M282 206L632 206" class="good" stroke-width="4"/>
+<path d="M679 206L703 206" class="good" stroke-width="4" marker-end="url(#b)"/>
+<rect x="226" y="192" width="56" height="28" rx="5" class="left"/>
+<text x="254" y="212" text-anchor="middle" class="dk">2</text>
+<rect x="304" y="192" width="56" height="28" rx="5" class="solved"/>
+<text x="332" y="212" text-anchor="middle" class="on strong">0</text>
+<rect x="468" y="192" width="56" height="28" rx="5" class="solved"/>
+<text x="496" y="212" text-anchor="middle" class="on strong">0</text>
+<text x="674" y="212" text-anchor="end" class="ink strong">22.3</text>
+<text x="8" y="248" class="ink">3</text>
+<text x="58" y="248" class="ink">B</text>
+<path d="M103 242L77 242" class="sign" stroke-width="1.8" marker-end="url(#s)"/>
+<text x="139" y="248" class="ink">hard</text>
+<path d="M282 242L632 242" class="lane" stroke-width="1.6"/>
+<path d="M679 242L705 242" class="lane" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="226" y="228" width="56" height="28" rx="5" class="solved"/>
+<text x="254" y="248" text-anchor="middle" class="on strong">0</text>
+<rect x="304" y="228" width="56" height="28" rx="5" class="left"/>
+<text x="332" y="248" text-anchor="middle" class="dk">2</text>
+<rect x="390" y="228" width="56" height="28" rx="5" class="fixed" stroke-width="1.6"/>
+<text x="418" y="248" text-anchor="middle" class="ink strong">0</text>
+<rect x="468" y="228" width="56" height="28" rx="5" class="solved"/>
+<text x="496" y="248" text-anchor="middle" class="on strong">0</text>
+<text x="674" y="248" text-anchor="end" class="ink">29.1</text>
+<text x="8" y="292" class="ink">4</text>
+<text x="58" y="292" class="ink">C</text>
+<path d="M77 286L103 286" class="sign" stroke-width="1.8" marker-end="url(#s)"/>
+<text x="139" y="292" class="ink">soft</text>
+<path d="M282 286L632 286" class="lane" stroke-width="1.6"/>
+<path d="M679 286L705 286" class="lane" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="226" y="272" width="56" height="28" rx="5" class="left"/>
+<text x="254" y="292" text-anchor="middle" class="dk">2</text>
+<rect x="304" y="272" width="56" height="28" rx="5" class="solved"/>
+<text x="332" y="292" text-anchor="middle" class="on strong">0</text>
+<rect x="468" y="272" width="56" height="28" rx="5" class="solved"/>
+<text x="496" y="292" text-anchor="middle" class="on strong">0</text>
+<text x="674" y="292" text-anchor="end" class="ink">22.3</text>
+<text x="8" y="328" class="ink">5</text>
+<text x="58" y="328" class="ink">C</text>
+<path d="M103 322L77 322" class="sign" stroke-width="1.8" marker-end="url(#s)"/>
+<text x="139" y="328" class="ink">hard</text>
+<path d="M282 322L632 322" class="lane" stroke-width="1.6"/>
+<path d="M679 322L705 322" class="lane" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="226" y="308" width="56" height="28" rx="5" class="left"/>
+<text x="254" y="328" text-anchor="middle" class="dk">2</text>
+<rect x="304" y="308" width="56" height="28" rx="5" class="solved"/>
+<text x="332" y="328" text-anchor="middle" class="on strong">0</text>
+<rect x="468" y="308" width="56" height="28" rx="5" class="solved"/>
+<text x="496" y="328" text-anchor="middle" class="on strong">0</text>
+<text x="674" y="328" text-anchor="end" class="ink">29.1</text>
+<text x="8" y="372" class="ink">6</text>
+<text x="58" y="372" class="ink">D</text>
+<path d="M77 366L103 366" class="sign" stroke-width="1.8" marker-end="url(#s)"/>
+<text x="139" y="372" class="ink">soft</text>
+<path d="M282 366L632 366" class="lane" stroke-width="1.6"/>
+<path d="M679 366L705 366" class="lane" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="226" y="352" width="56" height="28" rx="5" class="solved"/>
+<text x="254" y="372" text-anchor="middle" class="on strong">0</text>
+<rect x="304" y="352" width="56" height="28" rx="5" class="solved"/>
+<text x="332" y="372" text-anchor="middle" class="on strong">0</text>
+<text x="674" y="372" text-anchor="end" class="ink">26.5</text>
+<text x="8" y="408" class="ink">7</text>
+<text x="58" y="408" class="ink">D</text>
+<path d="M103 402L77 402" class="sign" stroke-width="1.8" marker-end="url(#s)"/>
+<text x="139" y="408" class="ink">hard</text>
+<path d="M282 402L632 402" class="lane" stroke-width="1.6"/>
+<path d="M679 402L705 402" class="lane" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="226" y="388" width="56" height="28" rx="5" class="left"/>
+<text x="254" y="408" text-anchor="middle" class="dk">2</text>
+<rect x="304" y="388" width="56" height="28" rx="5" class="solved"/>
+<text x="332" y="408" text-anchor="middle" class="on strong">0</text>
+<rect x="468" y="388" width="56" height="28" rx="5" class="solved"/>
+<text x="496" y="408" text-anchor="middle" class="on strong">0</text>
+<text x="674" y="408" text-anchor="end" class="ink">29.1</text>
+<rect x="706" y="107" width="96" height="314" rx="8" class="box" stroke-width="1.6"/>
+<text x="754" y="248" text-anchor="middle" class="ink strong">Lowest</text>
+<text x="754" y="270" text-anchor="middle" class="ink strong">weight</text>
+<text x="754" y="292" text-anchor="middle" class="ink strong">wins</text>
+<text x="375" y="442" text-anchor="middle" class="ink2">first test</text>
+<text x="539" y="442" text-anchor="middle" class="ink2">second test</text>
+<path d="M754 421L754 452" class="good" stroke-width="4" marker-end="url(#b)"/>
+<rect x="654" y="454" width="148" height="34" rx="8" class="box" stroke-width="1.6"/>
+<text x="728" y="476" text-anchor="middle" class="ink strong">Predicted flips</text>
+<rect x="8" y="465" width="28" height="23" rx="4" class="left"/>
+<text x="22" y="482" text-anchor="middle" class="dk">2</text>
+<text x="46" y="482" class="ink2">unsatisfied checks</text>
+<rect x="214" y="465" width="28" height="23" rx="4" class="solved"/>
+<text x="228" y="482" text-anchor="middle" class="on strong">0</text>
+<text x="252" y="482" class="ink2">solved by BP</text>
+<rect x="396" y="465" width="28" height="23" rx="4" class="fixed" stroke-width="1.6"/>
+<text x="410" y="482" text-anchor="middle" class="ink strong">0</text>
+<text x="434" y="482" class="ink2">solved by LSD-0</text>
+<path d="M10 511L34 511" class="sign" stroke-width="1.8" marker-end="url(#s)"/>
+<path d="M70 511L46 511" class="sign" stroke-width="1.8" marker-end="url(#s)"/>
+<text x="80" y="516" class="ink2">one order, both ways</text>
+</svg>

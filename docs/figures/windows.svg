@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 810 344" width="810" height="344" role="img" aria-label="Rounds 0 to 12 in four windows: three of five rounds that keep the faults of their first three, and a last one of four that keeps everything">
+<style>
+.page{fill:#ffffff}.ink{fill:#191919}.ink2{fill:#595959}.box{fill:#f4f4f1;stroke:#b5b4aa}.zero{fill:#e3eefc;stroke:#257de0}.one{fill:#f1f1ee;stroke:#767676}
+.link{stroke:#767676;fill:none}.head{fill:#767676}.ghost{fill:none;stroke:#d3d2ca}.see{fill:#e3eefc;stroke:#257de0}.keep{fill:#257de0}.on{fill:#ffffff}.tick{stroke:#d3d2ca;fill:none}.big{font-size:20px;font-weight:600}
+text{font-family:system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-size:16px}.strong{font-weight:600}
+@media (prefers-color-scheme: dark){.page{fill:#0d1117}.ink{fill:#efefef}.ink2{fill:#a8a8a8}.box{fill:#161b22;stroke:#52514e}.zero{fill:#11294a;stroke:#4c9df5}
+.one{fill:#1b1f24;stroke:#8f8f8f}.link{stroke:#8f8f8f}.head{fill:#8f8f8f}.ghost{stroke:#3a3f46}.see{fill:#11294a;stroke:#4c9df5}.keep{fill:#4c9df5}.on{fill:#0d1117}.tick{stroke:#3a3f46}}
+</style>
+<rect width="810" height="344" class="page"/>
+<text x="10" y="30" class="ink strong">Round</text>
+<text x="171" y="30" text-anchor="middle" class="ink2">0</text>
+<text x="221" y="30" text-anchor="middle" class="ink2">1</text>
+<text x="271" y="30" text-anchor="middle" class="ink2">2</text>
+<text x="321" y="30" text-anchor="middle" class="ink2">3</text>
+<text x="371" y="30" text-anchor="middle" class="ink2">4</text>
+<text x="421" y="30" text-anchor="middle" class="ink2">5</text>
+<text x="471" y="30" text-anchor="middle" class="ink2">6</text>
+<text x="521" y="30" text-anchor="middle" class="ink2">7</text>
+<text x="571" y="30" text-anchor="middle" class="ink2">8</text>
+<text x="621" y="30" text-anchor="middle" class="ink2">9</text>
+<text x="671" y="30" text-anchor="middle" class="ink2">10</text>
+<text x="721" y="30" text-anchor="middle" class="ink2">11</text>
+<text x="771" y="30" text-anchor="middle" class="ink2">12</text>
+<path d="M146 42L146 284" class="tick" stroke-width="1.2"/>
+<path d="M196 42L196 284" class="tick" stroke-width="1.2"/>
+<path d="M246 42L246 284" class="tick" stroke-width="1.2"/>
+<path d="M296 42L296 284" class="tick" stroke-width="1.2"/>
+<path d="M346 42L346 284" class="tick" stroke-width="1.2"/>
+<path d="M396 42L396 284" class="tick" stroke-width="1.2"/>
+<path d="M446 42L446 284" class="tick" stroke-width="1.2"/>
+<path d="M496 42L496 284" class="tick" stroke-width="1.2"/>
+<path d="M546 42L546 284" class="tick" stroke-width="1.2"/>
+<path d="M596 42L596 284" class="tick" stroke-width="1.2"/>
+<path d="M646 42L646 284" class="tick" stroke-width="1.2"/>
+<path d="M696 42L696 284" class="tick" stroke-width="1.2"/>
+<path d="M746 42L746 284" class="tick" stroke-width="1.2"/>
+<path d="M796 42L796 284" class="tick" stroke-width="1.2"/>
+<text x="10" y="74" class="ink big">Window 1</text>
+<text x="10" y="92" class="ink2">after round 4</text>
+<rect x="148" y="54" width="246" height="42" rx="6" class="see" stroke-width="1.6"/>
+<rect x="148" y="54" width="146" height="42" rx="6" class="keep"/>
+<text x="221" y="80" text-anchor="middle" class="on strong">keeps</text>
+<text x="346" y="80" text-anchor="middle" class="ink2">looks ahead</text>
+<text x="10" y="132" class="ink big">Window 2</text>
+<text x="10" y="150" class="ink2">after round 7</text>
+<rect x="298" y="112" width="246" height="42" rx="6" class="see" stroke-width="1.6"/>
+<rect x="298" y="112" width="146" height="42" rx="6" class="keep"/>
+<text x="371" y="138" text-anchor="middle" class="on strong">keeps</text>
+<text x="496" y="138" text-anchor="middle" class="ink2">looks ahead</text>
+<text x="10" y="190" class="ink big">Window 3</text>
+<text x="10" y="208" class="ink2">after round 10</text>
+<rect x="448" y="170" width="246" height="42" rx="6" class="see" stroke-width="1.6"/>
+<rect x="448" y="170" width="146" height="42" rx="6" class="keep"/>
+<text x="521" y="196" text-anchor="middle" class="on strong">keeps</text>
+<text x="646" y="196" text-anchor="middle" class="ink2">looks ahead</text>
+<text x="10" y="248" class="ink big">Window 4</text>
+<text x="10" y="266" class="ink2">after round 12</text>
+<rect x="598" y="228" width="196" height="42" rx="6" class="see" stroke-width="1.6"/>
+<rect x="598" y="228" width="196" height="42" rx="6" class="keep"/>
+<text x="696" y="254" text-anchor="middle" class="on strong">keeps everything</text>
+<path d="M148 302L294 302" class="link" stroke-width="1.4"/>
+<path d="M148 297L148 307" class="link" stroke-width="1.4"/>
+<path d="M294 297L294 307" class="link" stroke-width="1.4"/>
+<text x="304" y="307" class="ink">commit = 3</text>
+<path d="M148 326L394 326" class="link" stroke-width="1.4"/>
+<path d="M148 321L148 331" class="link" stroke-width="1.4"/>
+<path d="M394 321L394 331" class="link" stroke-width="1.4"/>
+<text x="404" y="331" class="ink">window = 5</text>
+</svg>

@@ -1,0 +1,31 @@
+name: Feature request
+description: Ask for a decoder feature, a measurement or a page of the manual.
+title: "[Request] "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: What should ldpc do, measure or explain, and which problem does that solve?
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Example
+      description: The call you would like to make, with the circuit or matrix, the noise strength and the number of shots.
+      render: python
+  - type: dropdown
+    id: backend
+    attributes:
+      label: Backend
+      options:
+        - CPU
+        - CUDA
+        - Both, or neither
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Papers, other decoders that do it, or how you would check the result.

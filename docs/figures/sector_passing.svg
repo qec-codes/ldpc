@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 810 432" width="810" height="432" role="img" aria-label="Sector passing on one path: passes 1 and 2 decode the two sectors, pass 3 the logical sector again with what pass 2 found, more passes may follow; a path ends once solved, else a repair follows; the best of all paths wins">
+<style>
+.page{fill:#ffffff}.ink{fill:#191919}.ink2{fill:#595959}.box{fill:#f4f4f1;stroke:#b5b4aa}.zero{fill:#e3eefc;stroke:#257de0}.one{fill:#f1f1ee;stroke:#767676}
+.link{stroke:#767676;fill:none}.head{fill:#767676}.ghost{fill:none;stroke:#d3d2ca}.solved{fill:#257de0}.left{fill:#fbc9ad}.fixed{fill:#e3eefc;stroke:#257de0}.on{fill:#ffffff}.dk{fill:#191919}.good{fill:none;stroke:#257de0}.ghead{fill:#257de0}.bad{fill:none;stroke:#dc3e15}.bhead{fill:#dc3e15}.lane{fill:none;stroke:#b5b4aa}.sign{fill:none;stroke:#595959}.signf{fill:#595959}.band{fill:#eef4fd}.big{font-size:20px;font-weight:600}
+text{font-family:system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-size:16px}.strong{font-weight:600}
+.opt{fill:#1a63bd;font:15px ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace}
+@media (prefers-color-scheme: dark){.opt{fill:#7db7fa}.page{fill:#0d1117}.ink{fill:#efefef}.ink2{fill:#a8a8a8}.box{fill:#161b22;stroke:#52514e}.zero{fill:#11294a;stroke:#4c9df5}
+.one{fill:#1b1f24;stroke:#8f8f8f}.link{stroke:#8f8f8f}.head{fill:#8f8f8f}.ghost{stroke:#3a3f46}.solved{fill:#4c9df5}.left{fill:#7c4327}.fixed{fill:#11294a;stroke:#4c9df5}.on{fill:#0d1117}.dk{fill:#efefef}.good{stroke:#4c9df5}.ghead{fill:#4c9df5}.bad{stroke:#f05301}.bhead{fill:#f05301}.lane{stroke:#5a5f66}.sign{stroke:#a8a8a8}.signf{fill:#a8a8a8}.band{fill:#141d2b}}
+</style>
+<defs><marker id="s" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="10" markerHeight="10" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" class="signf"/></marker><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="12" markerHeight="12" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" class="head"/></marker><marker id="b" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="14" markerHeight="14" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" class="ghead"/></marker><marker id="c" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="12" markerHeight="12" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" class="bhead"/></marker></defs>
+<rect width="810" height="432" class="page"/>
+<path d="M22 6H804V330" class="ghost" stroke-width="1.4"/>
+<rect x="8" y="12" width="790" height="324" rx="8" class="ghost" stroke-width="1.4"/>
+<text x="24" y="41" class="ink big">One path</text>
+<text x="786" y="40" text-anchor="end" class="opt">passes, iterations_per_pass</text>
+<rect x="20" y="56" width="634" height="92" rx="6" class="band" stroke-width="0"/>
+<rect x="20" y="160" width="634" height="92" rx="6" class="band" stroke-width="0"/>
+<text x="32" y="98" class="ink">Logical</text>
+<text x="32" y="118" class="ink">sector</text>
+<text x="32" y="202" class="ink">Other</text>
+<text x="32" y="222" class="ink">sector</text>
+<rect x="100" y="72" width="92" height="60" rx="6" class="box" stroke-width="1.6"/>
+<text x="146.0" y="98" text-anchor="middle" class="ink strong">Pass 1</text>
+<text x="146.0" y="120" text-anchor="middle" class="ink2">BP</text>
+<rect x="100" y="176" width="92" height="60" rx="6" class="box" stroke-width="1.6"/>
+<text x="146.0" y="202" text-anchor="middle" class="ink strong">Pass 2</text>
+<text x="146.0" y="224" text-anchor="middle" class="ink2">BP</text>
+<rect x="214" y="56" width="30" height="196" rx="6" class="fixed" stroke-width="1.6"/>
+<text transform="translate(234 154) rotate(-90)" text-anchor="middle" class="ink strong">Solved?</text>
+<path d="M192 102H212" class="link" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M192 206H212" class="link" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M244 102H404" class="link" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="254" y="92" class="ink2">its own messages</text>
+<path d="M244 206H452V134" class="link" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="254" y="196" class="ink2">beliefs (soft)</text>
+<text x="254" y="226" class="ink2">or a solution (hard)</text>
+<text x="254" y="245" class="opt">prior_policy</text>
+<rect x="406" y="72" width="92" height="60" rx="6" class="box" stroke-width="1.6"/>
+<text x="452.0" y="98" text-anchor="middle" class="ink strong">Pass 3</text>
+<text x="452.0" y="120" text-anchor="middle" class="ink2">BP</text>
+<rect x="518" y="56" width="30" height="196" rx="6" class="fixed" stroke-width="1.6"/>
+<text transform="translate(538 154) rotate(-90)" text-anchor="middle" class="ink strong">Solved?</text>
+<path d="M498 102H516" class="link" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M548 206H576" class="link" stroke-width="1.6" stroke-dasharray="4 4" marker-end="url(#a)"/>
+<rect x="578" y="176" width="62" height="60" rx="6" class="ghost" stroke-width="1.6" stroke-dasharray="4 4"/>
+<text x="609" y="211" text-anchor="middle" class="ink2">4</text>
+<path d="M609 176V134" class="link" stroke-width="1.6" stroke-dasharray="4 4" marker-end="url(#a)"/>
+<rect x="578" y="72" width="62" height="60" rx="6" class="ghost" stroke-width="1.6" stroke-dasharray="4 4"/>
+<text x="609" y="107" text-anchor="middle" class="ink2">5</text>
+<path d="M654 154H684" class="bad" stroke-width="2" marker-end="url(#c)"/>
+<text x="668" y="144" text-anchor="middle" class="ink2">no</text>
+<rect x="686" y="56" width="104" height="196" rx="6" class="box" stroke-width="1.6"/>
+<text x="738" y="92" text-anchor="middle" class="ink strong">Repair</text>
+<text x="738" y="120" text-anchor="middle" class="ink2">LSD, OSD</text>
+<text x="738" y="142" text-anchor="middle" class="ink2">or none</text>
+<text x="738" y="184" text-anchor="middle" class="opt">repair</text>
+<text x="738" y="208" text-anchor="middle" class="opt">refinement</text>
+<path d="M229 252V300H582" class="good" stroke-width="2.4" marker-end="url(#b)"/>
+<path d="M533 252V300" class="good" stroke-width="2.4"/>
+<circle cx="533" cy="300" r="4.5" class="solved"/>
+<text x="244" y="290" class="ink2">yes: the path is done</text>
+<text x="244" y="322" class="ink2">logical sector or both</text>
+<text x="422" y="322" class="opt">proof</text>
+<rect x="584" y="278" width="206" height="44" rx="6" class="box" stroke-width="1.6"/>
+<text x="687" y="306" text-anchor="middle" class="ink strong">Result of this path</text>
+<path d="M738 252V276" class="link" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M687 336V366" class="good" stroke-width="3" marker-end="url(#b)"/>
+<rect x="576" y="368" width="222" height="56" rx="6" class="box" stroke-width="1.6"/>
+<text x="687" y="391" text-anchor="middle" class="ink strong">Best of all paths</text>
+<text x="687" y="413" text-anchor="middle" class="ink2">the lowest weight wins</text>
+<text x="24" y="391" class="ink">One path, or several that each update in an order of their own</text>
+<text x="24" y="414" class="opt">ensemble_size, axes, schedule</text>
+</svg>
